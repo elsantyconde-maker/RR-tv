@@ -1,0 +1,15 @@
+{
+  "name": "RRtv Calendario",
+  "short_name": "RRtv",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#050505",
+  "theme_color": "#00a651",
+  "icons": [
+    {
+      "src": "images/logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,0 +1,2584 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendario de eventos - Running Radio Tv</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#00a651">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="logo.png">
+</head>
+
+<body>
+    <header>
+        <div class="logo-wrapper">
+            <img src="images/logo.png" alt="Running Radio Tv Logo" class="logo-img">
+        </div>
+        <div class="logo-container">
+            <h1>Calendario de eventos</h1>
+            <p>Running Radio Tv - Corremos contigo</p>
+        </div>
+        <div id="user-info" class="user-info-header" style="display: flex;">
+            <span id="display-user-name">Hola, Admin</span>
+            <button id="btn-logout" class="btn btn-secondary btn-sm">Cerrar Sesión</button>
+        </div>
+    </header>
+
+    <div id="auth-wall" class="auth-wall" style="display: none;">
+        <div class="auth-container glass">
+            <div class="auth-header">
+                <div class="logo-wrapper" style="width: 100px; margin: 0 auto 1.5rem;">
+                    <img src="logo.png" alt="RRtv" style="width: 100%;">
+                </div>
+                <h2 id="auth-title">Bienvenidos al Calendario RRtv</h2>
+                <p id="auth-subtitle">Inicia sesión para acceder al calendario</p>
+            </div>
+
+            <!-- Login Form -->
+            <form id="login-form">
+                <div class="form-group">
+                    <label>Correo Electrónico</label>
+                    <input type="email" id="login-email" required="" placeholder="tu@email.com">
+                </div>
+                <div class="form-group">
+                    <label>Contraseña</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="login-password" required="" placeholder="••••••••">
+                        <button type="button" class="toggle-password" data-target="login-password">👁️</button>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">ENTRAR</button>
+                <div class="auth-links">
+                    <a href="#" id="link-forgot-password">Olvidé mi contraseña</a>
+                    <span>|</span>
+                    <a href="#" id="link-show-register">Crear cuenta</a>
+                </div>
+            </form>
+
+            <!-- Register Form (hidden by default) -->
+            <form id="register-form" style="display: none;">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Nombre</label>
+                        <input type="text" id="reg-name" required="">
+                    </div>
+                    <div class="form-group">
+                        <label>Apellido</label>
+                        <input type="text" id="reg-lastname" required="">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Fecha de Nacimiento</label>
+                        <input type="date" id="reg-birthdate" required="">
+                    </div>
+                    <div class="form-group">
+                        <label>País</label>
+                        <input type="text" id="reg-nationality" required="">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Correo Electrónico</label>
+                    <input type="email" id="reg-email" required="">
+                </div>
+                <div class="form-group">
+                    <label>Teléfono de Contacto</label>
+                    <input type="tel" id="reg-phone" required="">
+                </div>
+                <div class="form-group">
+                    <label>Establecer Contraseña</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="reg-password" required="" minlength="6">
+                        <button type="button" class="toggle-password" data-target="reg-password">👁️</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Repetir Contraseña</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="reg-password-confirm" required="" minlength="6">
+                        <button type="button" class="toggle-password" data-target="reg-password-confirm">👁️</button>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">REGISTRARSE</button>
+                <p style="font-size: 0.75rem; color: #777; margin-top: 1rem; text-align: center;">Al registrarte,
+                    aceptas que tus datos serán utilizados exclusivamente para fines relacionados con la aplicación RRtv
+                    y el calendario de eventos.</p>
+                <div class="auth-links">
+                    <a href="#" id="link-show-login">¿Ya tienes cuenta? Inicia sesión</a>
+                </div>
+            </form>
+
+            <!-- Forgot Password Form (hidden by default) -->
+            <form id="forgot-password-form" style="display: none;">
+                <p style="margin-bottom: 1.5rem; font-size: 0.9rem; text-align: center;">Introduce tu email y te
+                    enviaremos
+                    instrucciones para recuperar tu cuenta.</p>
+                <div class="form-group">
+                    <label>Correo Electrónico</label>
+                    <input type="email" id="forgot-email" required="">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">ENVIAR INSTRUCCIONES</button>
+                <div class="auth-links">
+                    <a href="#" id="link-back-login">Volver al inicio</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <main class="main-container" id="app-content" style="display: grid;">
+        <aside class="glass">
+            <div class="filter-group">
+                <h3>Tipo de Evento</h3>
+                <select id="filter-type"><option value="all">Todos los deportes</option><option value="Carreras de calle">Carreras de calle</option><option value="Carreras de calle - 10k">Carreras de calle - 10k</option><option value="Carreras de calle - 15k">Carreras de calle - 15k</option><option value="Carreras de calle - 21k">Carreras de calle - 21k</option><option value="Carreras de calle - 42k">Carreras de calle - 42k</option><option value="Carreras de calle - 7k">Carreras de calle - 7k</option><option value="Ciclismo">Ciclismo</option><option value="Ciclismo de ruta">Ciclismo de ruta</option><option value="Gravel">Gravel</option><option value="MTB">MTB</option><option value="Natación">Natación</option><option value="Trail running">Trail running</option><option value="Triatlón">Triatlón</option></select>
+            </div>
+
+            <div class="filter-group">
+                <h3>País</h3>
+                <select id="filter-country"><option value="all">Todos los países</option><option value="Alemania">Alemania</option><option value="Argentina">Argentina</option><option value="Brasil">Brasil</option><option value="Francia">Francia</option><option value="Reino Unido">Reino Unido</option><option value="USA">USA</option><option value="Uruguay">Uruguay</option></select>
+            </div>
+
+            <div class="filter-group">
+                <h3>Mes</h3>
+                <select id="filter-month">
+                    <option value="all">Todo el año</option>
+                    <option value="0">Enero</option>
+                    <option value="1">Febrero</option>
+                    <option value="2">Marzo</option>
+                    <option value="3">Abril</option>
+                    <option value="4">Mayo</option>
+                    <option value="5">Junio</option>
+                    <option value="6">Julio</option>
+                    <option value="7">Agosto</option>
+                    <option value="8">Septiembre</option>
+                    <option value="9">Octubre</option>
+                    <option value="10">Noviembre</option>
+                    <option value="11">Diciembre</option>
+                </select>
+            </div>
+
+            <button id="btn-update" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+                ACTUALIZAR EVENTOS
+            </button>
+
+            <div class="mobile-app-card glass" style="margin-top: 1.5rem; padding: 1.2rem; border-color: var(--primary-color);">
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 0.8rem;">
+                    <div style="font-size: 1.5rem;">📱</div>
+                    <h4 style="font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">App Móvil</h4>
+                </div>
+                <p style="font-size: 0.8rem; color: #adb5bd; margin-bottom: 1rem;">Lleva el calendario de Running Radio
+                    Tv en tu bolsillo.</p>
+                <button id="btn-open-mobile-modal" class="btn btn-secondary btn-sm" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"></path>
+                    </svg>
+                    INSTALAR APP
+                </button>
+            </div>
+
+            <div class="social-links">
+                <a href="https://www.instagram.com/runningradiotv" target="_blank" class="social-btn instagram" title="Instagram">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path>
+                    </svg>
+                </a>
+                <a href="https://www.youtube.com/RunningRadioUY" target="_blank" class="social-btn youtube" title="YouTube">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path>
+                    </svg>
+                </a>
+                <a href="https://www.facebook.com/RunningRadioTv" target="_blank" class="social-btn facebook" title="Facebook">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"></path>
+                    </svg>
+                </a>
+                <a href="https://w.app/runningradiotv" target="_blank" class="social-btn whatsapp" title="WhatsApp">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.72.94 3.673 1.437 5.662 1.437h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"></path>
+                    </svg>
+                </a>
+            </div>
+
+            <div class="sidebar-info">
+                <p class="elegant-invite">Únete a nuestra comunidad y sé el primero en conocer cada meta. Suscríbete
+                    para vivir el deporte desde adentro con contenido exclusivo y primicias de cada carrera.</p>
+                <div class="separator-dots"><span></span><span></span><span></span></div>
+                <p class="event-invite">¿Tu evento favorito aún no aparece en el mapa? Seas organizador o un apasionado
+                    corredor, envíanos la información por <a href="https://w.app/runningradiotv" target="_blank">WhatsApp</a> y ayúdanos a que el calendario RRtv no deje a nadie afuera.</p>
+            </div>
+        </aside>
+
+        <section class="event-grid" id="event-grid"><div class="event-card glass">
+            <img src="https://encarrera.uy/wp-content/uploads/2023/10/logo-encarrera-horizontal-negro.png" class="event-flyer" alt="Aguas Abiertas - FUN" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display: none;">
+            <div class="event-flyer-placeholder" style="display: flex;">
+                <div class="placeholder-overlay"></div>
+                <span class="placeholder-title">Aguas Abiertas - FUN</span>
+            </div>
+            <div class="event-content">
+                <span class="event-type">Natación</span>
+                <h2 class="event-title">Aguas Abiertas - FUN</h2>
+                <div class="event-info">
+                    <span>📅</span> 24 de enero de 2026
+                </div>
+                <div class="event-info">
+                    <span>🌍</span> Uruguay
+                </div>
+                <div class="event-info">
+                    <span>📍</span> La Paloma, Rocha
+                </div>
+                <div class="event-info"><span>👤</span> enCarrera</div>
+                <div class="event-actions">
+                    <a href="https://encarrera.uy/aguas-abiertas-fun-la-paloma/" target="_blank" class="btn btn-primary">Inscribirse</a>
+                    <a href="https://encarrera.uy/aguas-abiertas-fun-la-paloma/" target="_blank" class="btn btn-secondary">Más Info</a>
+                    <button class="btn btn-secondary" style="border: 1px solid var(--primary-color)" onclick="editEvent('13')">✏️ Editar</button>
+                </div>
+            </div>
+        </div><div class="event-card glass">
+            <img src="https://accesofacil.com/images/layout/microsites/logos/9464-logo.jpg" class="event-flyer" alt="Pittamiglio Nocturno" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="event-flyer-placeholder" style="display:none">
+                <div class="placeholder-overlay"></div>
+                <span class="placeholder-title">Pittamiglio Nocturno</span>
+            </div>
+            <div class="event-content">
+                <span class="event-type">Carreras de calle - 10k</span>
+                <h2 class="event-title">Pittamiglio Nocturno</h2>
+                <div class="event-info">
+                    <span>📅</span> 24 de enero de 2026
+                </div>
+                <div class="event-info">
+                    <span>🌍</span> Uruguay
+                </div>
+                <div class="event-info">
+                    <span>📍</span> Castillo Pittamiglio, Maldonado
+                </div>
+                <div class="event-info"><span>👤</span> Suca Sports</div>
+                <div class="event-actions">
+                    <a href="https://ticketfacil.uy/event/PITTAMIGLIO-NOCTURNO-2026" target="_blank" class="btn btn-primary">Inscribirse</a>
+                    <a href="https://encarrera.uy/" target="_blank" class="btn btn-secondary">Más Info</a>
+                    <button class="btn btn-secondary" style="border: 1px solid var(--primary-color)" onclick="editEvent('14')">✏️ Editar</button>
+                </div>
+            </div>
+        </div><div class="event-card glass">
+            <img src="https://images.unsplash.com/photo-1452626038306-9aae5e071dd3?q=80&amp;w=800&amp;auto=format&amp;fit=crop" class="event-flyer" alt="1ra Etapa las 8 de Soriano" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="event-flyer-placeholder" style="display:none">
+                <div class="placeholder-overlay"></div>
+                <span class="placeholder-title">1ra Etapa las 8 de Soriano</span>
+            </div>
+            <div class="event-content">
+                <span class="event-type">Carreras de calle - 10k</span>
+                <h2 class="event-title">1ra Etapa las 8 de Soriano</h2>
+                <div class="event-info">
+                    <span>📅</span> 24 de enero de 2026
+                </div>
+                <div class="event-info">
+                    <span>🌍</span> Uruguay
+                </div>
+                <div class="event-info">
+                    <span>📍</span> La Concordia, Soriano
+                </div>
+                <div class="event-info"><span>👤</span> Cronomtb</div>
+                <div class="event-actions">
+                    <a href="https://cronomtb.uy/1ra-etapa-las-8-de-soriano-2026/" target="_blank" class="btn btn-primary">Inscribirse</a>
+                    <a href="https://cronomtb.uy/" target="_blank" class="btn btn-secondary">Más Info</a>
+                    <button class="btn btn-secondary" style="border: 1px solid var(--primary-color)" onclick="editEvent('mock-1769021070832')">✏️ Editar</button>
+                </div>
+            </div>
+        </div><div class="event-card glass">
+            <img src="https://files.redtickets.uy/imagenes/f83c7fb2-e2ca-42bc-bbc0-afeda55299cf_Event_26144.jpg" class="event-flyer" alt="La Floresta 4k y 7k" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="event-flyer-placeholder" style="display:none">
+                <div class="placeholder-overlay"></div>
+                <span class="placeholder-title">La Floresta 4k y 7k</span>
+            </div>
+            <div class="event-content">
+                <span class="event-type">Carreras de calle - 7k</span>
+                <h2 class="event-title">La Floresta 4k y 7k</h2>
+                <div class="event-info">
+                    <span>📅</span> 24 de enero de 2026
+                </div>
+                <div class="event-info">
+                    <span>🌍</span> Uruguay
+                </div>
+                <div class="event-info">
+                    <span>📍</span> La Floresta, Canelones
+                </div>
+                <div class="event-info"><span>👤</span> Kronos</div>
+                <div class="event-actions">
+                    <a href="https://redtickets.uy/evento/La-Floresta-4k-y-7k/26144/" target="_blank" class="btn btn-primary">Inscribirse</a>
+                    <a href="https://www.kronos.com.uy/" target="_blank" class="btn btn-secondary">Más Info</a>
+                    <button class="btn btn-secondary" style="border: 1px solid var(--primary-color)" onclick="editEvent('mock-1769021070834')">✏️ Editar</button>
+                </div>
+            </div>
+        </div><div class="event-card glass">
+            <img src="https://www.sucaweb.com/wp-content/uploads/2025/12/puntanightsuca-1-1024x644.jpg" class="event-flyer" alt="Punta Night Race" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="event-flyer-placeholder" style="display:none">
+                <div class="placeholder-overlay"></div>
+                <span class="placeholder-title">Punta Night Race</span>
+            </div>
+            <div class="event-content">
+                <span class="event-type">Trail running</span>
+                <h2 class="event-title">Punta Night Race</h2>
+                <div class="event-info">
+                    <span>📅</span> 24 de enero de 2026
+                </div>
+                <div class="event-info">
+                    <span>🌍</span> Uruguay
+                </div>
+                <div class="event-info">
+                    <span>📍</span> Punta del Este
+                </div>
+                <div class="event-info"><span>👤</span> Suca Sports</div>
+                <div class="event-actions">
+                    <a href="https://www.sucasports.com/atletismo/punta-night-run/" target="_blank" class="btn btn-primary">Inscribirse</a>
+                    <a href="https://www.sucasports.com/" target="_blank" class="btn btn-secondary">Más Info</a>
+                    <button class="btn btn-secondary" style="border: 1px solid var(--primary-color)" onclick="editEvent('mock-1769021070836')">✏️ Editar</button>
+                </div>
+            </div>
+        </div><div class="event-card glass">
+            <img src="https://files.redtickets.uy/imagenes/8e4b1d2a-2b11-47bd-8909-6362deb8d836_Event_26062.jpg" class="event-flyer" alt="Night Trail Cufré" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="event-flyer-placeholder" style="display:none">
+                <div class="placeholder-overlay"></div>
+                <span class="placeholder-title">Night Trail Cufré</span>
+            </div>
+            <div class="event-content">
+                <span class="event-type">Trail running</span>
+                <h2 class="event-title">Night Trail Cufré</h2>
+                <div class="event-info">
+                    <span>📅</span> 31 de enero de 2026
+                </div>
+                <div class="event-info">
+                    <span>🌍</span> Uruguay
+                </div>
+                <div class="event-info">
+                    <span>📍</span> Balneario Cufré, San José
+                </div>
+                <div class="event-info"><span>👤</span> enCarrera</div>
+                <div class="event-actions">
+                    <a href="https://redtickets.uy/evento/NIGHT-TRAIL/26062/" target="_blank" class="btn btn-primary">Inscribirse</a>
+                    <a href="https://redtickets.uy/evento/NIGHT-TRAIL/26062/" target="_blank" class="btn btn-secondary">Más Info</a>
+                    <button class="btn btn-secondary" style="border: 1px solid var(--primary-color)" onclick="editEvent('15')">✏️ Editar</button>
+                </div>
+            </div>
+        </div><div class="event-card glass">
+            <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?q=80&amp;w=800&amp;auto=format&amp;fit=crop" class="event-flyer" alt="Reto al Mataojo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="event-flyer-placeholder" style="display:none">
+                <div class="placeholder-overlay"></div>
+                <span class="placeholder-title">Reto al Mataojo</span>
+            </div>
+            <div class="event-content">
+                <span class="event-type">Trail running</span>
+                <h2 class="event-title">Reto al Mataojo</h2>
+                <div class="event-info">
+                    <span>📅</span> 31 de enero de 2026
+                </div>
+                <div class="event-info">
+                    <span>🌍</span> Uruguay
+                </div>
+                <div class="event-info">
+                    <span>📍</span> Pueblo Edén, Maldonado
+                </div>
+                <div class="event-info"><span>👤</span> Suca Sports</div>
+                <div class="event-actions">
+                    <a href="https://accesofacil.com/event/RETO-AL-MATAOJO-2026/registerToEvent" target="_blank" class="btn btn-primary">Inscribirse</a>
+                    <a href="https://encarrera.uy/" target="_blank" class="btn btn-secondary">Más Info</a>
+                    <button class="btn btn-secondary" style="border: 1px solid var(--primary-color)" onclick="editEvent('19')">✏️ Editar</button>
+                </div>
+            </div>
+        </div><div class="event-card glass">
+            <img src="https://images.unsplash.com/photo-1532444458054-01a7dd3e9fca?q=80&amp;w=800&amp;auto=format&amp;fit=crop" class="event-flyer" alt="Travesía Interplaya" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="event-flyer-placeholder" style="display:none">
+                <div class="placeholder-overlay"></div>
+                <span class="placeholder-title">Travesía Interplaya</span>
+            </div>
+            <div class="event-content">
+                <span class="event-type">Carreras de calle - 10k</span>
+                <h2 class="event-title">Travesía Interplaya</h2>
+                <div class="event-info">
+                    <span>📅</span> 31 de enero de 2026
+                </div>
+                <div class="event-info">
+                    <span>🌍</span> Uruguay
+                </div>
+                <div class="event-info">
+                    <span>📍</span> Las Cañas, Fray Bentos
+                </div>
+                <div class="event-info"><span>👤</span> Kronos</div>
+                <div class="event-actions">
+                    <a href="https://www.kronos.com.uy/" target="_blank" class="btn btn-primary">Inscribirse</a>
+                    <a href="https://www.kronos.com.uy/" target="_blank" class="btn btn-secondary">Más Info</a>
+                    <button class="btn btn-secondary" style="border: 1px solid var(--primary-color)" onclick="editEvent('mock-1769021070835')">✏️ Editar</button>
+                </div>
+            </div>
+        </div><div class="event-card glass">
+            <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?q=80&amp;w=800&amp;auto=format&amp;fit=crop" class="event-flyer" alt="Desafío al Amanecer" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="event-flyer-placeholder" style="display:none">
+                <div class="placeholder-overlay"></div>
+                <span class="placeholder-title">Desafío al Amanecer</span>
+            </div>
+            <div class="event-content">
+                <span class="event-type">Trail running</span>
+                <h2 class="event-title">Desafío al Amanecer</h2>
+                <div class="event-info">
+                    <span>📅</span> 1 de febrero de 2026
+                </div>
+                <div class="event-info">
+                    <span>🌍</span> Uruguay
+                </div>
+                <div class="event-info">
+                    <span>📍</span> Piriápolis, Maldonado
+                </div>
+                <div class="event-info"><span>👤</span> Suca Sports</div>
+                <div class="event-actions">
+                    <a href="https://ticketfacil.uy/event/DESAFIO-AL-AMANECER/registerToEvent" target="_blank" class="btn btn-primary">Inscribirse</a>
+                    <a href="https://encarrera.uy/" target="_blank" class="btn btn-secondary">Más Info</a>
+                    <button class="btn btn-secondary" style="border: 1px solid var(--primary-color)" onclick="editEvent('20')">✏️ Editar</button>
+                </div>
+            </div>
+        </div><div class="event-card glass">
+            <img src="https://images.unsplash.com/photo-1530549387631-6c129c16999a?q=80&amp;w=800&amp;auto=format&amp;fit=crop" class="event-flyer" alt="Tria del Río de la Plata" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display: none;">
+            <div class="event-flyer-placeholder" style="display: flex;">
+                <div class="placeholder-overlay"></div>
+                <span class="placeholder-title">Tria del Río de la Plata</span>
+            </div>
+            <div class="event-content">
+                <span class="event-type">Triatlón</span>
+                <h2 class="event-title">Tria del Río de la Plata</h2>
+                <div class="event-info">
+                    <span>📅</span> 1 de febrero de 2026
+                </div>
+                <div class="event-info">
+                    <span>🌍</span> Uruguay
+                </div>
+                <div class="event-info">
+                    <span>📍</span> Balneario Cufré, San José
+                </div>
+                <div class="event-info"><span>👤</span> enCarrera</div>
+                <div class="event-actions">
+                    <a href="https://redtickets.uy/eventoprivado/25765/" target="_blank" class="btn btn-primary">Inscribirse</a>
+                    <a href="https://encarrera.uy/" target="_blank" class="btn btn-secondary">Más Info</a>
+                    <button class="btn btn-secondary" style="border: 1px solid var(--primary-color)" onclick="editEvent('21')">✏️ Editar</button>
+                </div>
+            </div>
+        </div><div class="event-card glass">
+            <img src="https://images.unsplash.com/photo-1544191696-102dbdaeeaa0?q=80&amp;w=800&amp;auto=format&amp;fit=crop" class="event-flyer" alt="Gran Fondo Trek Punta del Este" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="event-flyer-placeholder" style="display:none">
+                <div class="placeholder-overlay"></div>
+                <span class="placeholder-title">Gran Fondo Trek Punta del Este</span>
+            </div>
+            <div class="event-content">
+                <span class="event-type">Ciclismo de ruta</span>
+                <h2 class="event-title">Gran Fondo Trek Punta del Este</h2>
+                <div class="event-info">
+                    <span>📅</span> 8 de febrero de 2026
+                </div>
+                <div class="event-info">
+                    <span>🌍</span> Uruguay
+                </div>
+                <div class="event-info">
+                    <span>📍</span> Punta del Este, Maldonado
+                </div>
+                <div class="event-info"><span>👤</span> Gardon Bikes</div>
+                <div class="event-actions">
+                    <a href="https://www.gardonbikes.com" target="_blank" class="btn btn-primary">Inscribirse</a>
+                    <a href="https://encarrera.uy/" target="_blank" class="btn btn-secondary">Más Info</a>
+                    <button class="btn btn-secondary" style="border: 1px solid var(--primary-color)" onclick="editEvent('18')">✏️ Editar</button>
+                </div>
+            </div>
+        </div><div class="event-card glass">
+            <img src="https://images.unsplash.com/photo-1541625602330-2277a1cd1f59?q=80&amp;w=800&amp;auto=format&amp;fit=crop" class="event-flyer" alt="10º Edición Villa Ansina" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display: none;">
+            <div class="event-flyer-placeholder" style="display: flex;">
+                <div class="placeholder-overlay"></div>
+                <span class="placeholder-title">10º Edición Villa Ansina</span>
+            </div>
+            <div class="event-content">
+                <span class="event-type">MTB</span>
+                <h2 class="event-title">10º Edición Villa Ansina</h2>
+                <div class="event-info">
+                    <span>📅</span> 8 de febrero de 2026
+                </div>
+                <div class="event-info">
+                    <span>🌍</span> Uruguay
+                </div>
+                <div class="event-info">
+                    <span>📍</span> Villa Ansina, Tacuarembó
+                </div>
+                <div class="event-info"><span>👤</span> Cronomtb</div>
+                <div class="event-actions">
+                    <a href="https://cronomtb.uy/10o-edicion-villa-ansina/" target="_blank" class="btn btn-primary">Inscribirse</a>
+                    <a href="https://cronomtb.uy/" target="_blank" class="btn btn-secondary">Más Info</a>
+                    <button class="btn btn-secondary" style="border: 1px solid var(--primary-color)" onclick="editEvent('mock-1769021070833')">✏️ Editar</button>
+                </div>
+            </div>
+        </div><div class="event-card glass">
+            <img src="https://images.unsplash.com/photo-1593766658052-3286395b8694?q=80&amp;w=800&amp;auto=format&amp;fit=crop" class="event-flyer" alt="Prandissimo Gravel Race" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display: none;">
+            <div class="event-flyer-placeholder" style="display: flex;">
+                <div class="placeholder-overlay"></div>
+                <span class="placeholder-title">Prandissimo Gravel Race</span>
+            </div>
+            <div class="event-content">
+                <span class="event-type">Gravel</span>
+                <h2 class="event-title">Prandissimo Gravel Race</h2>
+                <div class="event-info">
+                    <span>📅</span> 15 de febrero de 2026
+                </div>
+                <div class="event-info">
+                    <span>🌍</span> Uruguay
+                </div>
+                <div class="event-info">
+                    <span>📍</span> La Barra, Maldonado
+                </div>
+                <div class="event-info"><span>👤</span> Suca Sports</div>
+                <div class="event-actions">
+                    <a href="https://www.sucasports.com/ciclismo/prandissimo-gravel-race/" target="_blank" class="btn btn-primary">Inscribirse</a>
+                    <a href="https://www.sucasports.com/" target="_blank" class="btn btn-secondary">Más Info</a>
+                    <button class="btn btn-secondary" style="border: 1px solid var(--primary-color)" onclick="editEvent('mock-1769021070837')">✏️ Editar</button>
+                </div>
+            </div>
+        </div><div class="event-card glass">
+            <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?q=80&amp;w=800&amp;auto=format&amp;fit=crop" class="event-flyer" alt="Trail Paso De Los Mellizos" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="event-flyer-placeholder" style="display:none">
+                <div class="placeholder-overlay"></div>
+                <span class="placeholder-title">Trail Paso De Los Mellizos</span>
+            </div>
+            <div class="event-content">
+                <span class="event-type">Trail running</span>
+                <h2 class="event-title">Trail Paso De Los Mellizos</h2>
+                <div class="event-info">
+                    <span>📅</span> 21 de febrero de 2026
+                </div>
+                <div class="event-info">
+                    <span>🌍</span> Uruguay
+                </div>
+                <div class="event-info">
+                    <span>📍</span> Río Negro
+                </div>
+                <div class="event-info"><span>👤</span> enCarrera</div>
+                <div class="event-actions">
+                    <a href="https://encarrera.uy/trail-paso-de-los-mellizos" target="_blank" class="btn btn-primary">Inscribirse</a>
+                    <a href="https://encarrera.uy/" target="_blank" class="btn btn-secondary">Más Info</a>
+                    <button class="btn btn-secondary" style="border: 1px solid var(--primary-color)" onclick="editEvent('22')">✏️ Editar</button>
+                </div>
+            </div>
+        </div><div class="event-card glass">
+            <img src="https://images.unsplash.com/photo-1452626038306-9aae5e071dd3?q=80&amp;w=800&amp;auto=format&amp;fit=crop" class="event-flyer" alt="Desafío 2 Arroyos" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="event-flyer-placeholder" style="display:none">
+                <div class="placeholder-overlay"></div>
+                <span class="placeholder-title">Desafío 2 Arroyos</span>
+            </div>
+            <div class="event-content">
+                <span class="event-type">Carreras de calle - 10k</span>
+                <h2 class="event-title">Desafío 2 Arroyos</h2>
+                <div class="event-info">
+                    <span>📅</span> 22 de febrero de 2026
+                </div>
+                <div class="event-info">
+                    <span>🌍</span> Uruguay
+                </div>
+                <div class="event-info">
+                    <span>📍</span> Ciudad de la Costa, Canelones
+                </div>
+                <div class="event-info"><span>👤</span> Suca Sports</div>
+                <div class="event-actions">
+                    <a href="https://ticketfacil.uy/event/DEASAFIO-2-ARROYOS-2026/registerToEvent" target="_blank" class="btn btn-primary">Inscribirse</a>
+                    <a href="https://encarrera.uy/" target="_blank" class="btn btn-secondary">Más Info</a>
+                    <button class="btn btn-secondary" style="border: 1px solid var(--primary-color)" onclick="editEvent('23')">✏️ Editar</button>
+                </div>
+            </div>
+        </div><div class="event-card glass">
+            <img src="https://images.unsplash.com/photo-1530549387631-6c129c16999a?q=80&amp;w=800&amp;auto=format&amp;fit=crop" class="event-flyer" alt="Cruce de la Bahía" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display: none;">
+            <div class="event-flyer-placeholder" style="display: flex;">
+                <div class="placeholder-overlay"></div>
+                <span class="placeholder-title">Cruce de la Bahía</span>
+            </div>
+            <div class="event-content">
+                <span class="event-type">Natación</span>
+                <h2 class="event-title">Cruce de la Bahía</h2>
+                <div class="event-info">
+                    <span>📅</span> 22 de febrero de 2026
+                </div>
+                <div class="event-info">
+                    <span>🌍</span> Uruguay
+                </div>
+                <div class="event-info">
+                    <span>📍</span> Colonia del Sacramento
+                </div>
+                <div class="event-info"><span>👤</span> enCarrera</div>
+                <div class="event-actions">
+                    <a href="https://encarrera.uy/cruce-de-la-bahia/" target="_blank" class="btn btn-primary">Inscribirse</a>
+                    <a href="https://encarrera.uy/" target="_blank" class="btn btn-secondary">Más Info</a>
+                    <button class="btn btn-secondary" style="border: 1px solid var(--primary-color)" onclick="editEvent('24')">✏️ Editar</button>
+                </div>
+            </div>
+        </div><div class="event-card glass">
+            <img src="https://images.unsplash.com/photo-1541625602330-2277a1cd1f59?q=80&amp;w=800&amp;auto=format&amp;fit=crop" class="event-flyer" alt="Desafío Rosario MTB" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display: none;">
+            <div class="event-flyer-placeholder" style="display: flex;">
+                <div class="placeholder-overlay"></div>
+                <span class="placeholder-title">Desafío Rosario MTB</span>
+            </div>
+            <div class="event-content">
+                <span class="event-type">MTB</span>
+                <h2 class="event-title">Desafío Rosario MTB</h2>
+                <div class="event-info">
+                    <span>📅</span> 1 de marzo de 2026
+                </div>
+                <div class="event-info">
+                    <span>🌍</span> Uruguay
+                </div>
+                <div class="event-info">
+                    <span>📍</span> Rosario, Colonia
+                </div>
+                <div class="event-info"><span>👤</span> enCarrera</div>
+                <div class="event-actions">
+                    <a href="https://encarrera.uy/desafio-rosario-mtb-2026" target="_blank" class="btn btn-primary">Inscribirse</a>
+                    <a href="https://encarrera.uy/" target="_blank" class="btn btn-secondary">Más Info</a>
+                    <button class="btn btn-secondary" style="border: 1px solid var(--primary-color)" onclick="editEvent('25')">✏️ Editar</button>
+                </div>
+            </div>
+        </div><div class="event-card glass">
+            <img src="https://images.unsplash.com/photo-1541625602330-2277a1cd1f59?q=80&amp;w=800&amp;auto=format&amp;fit=crop" class="event-flyer" alt="Gravel del Fuego" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display: none;">
+            <div class="event-flyer-placeholder" style="display: flex;">
+                <div class="placeholder-overlay"></div>
+                <span class="placeholder-title">Gravel del Fuego</span>
+            </div>
+            <div class="event-content">
+                <span class="event-type">Gravel</span>
+                <h2 class="event-title">Gravel del Fuego</h2>
+                <div class="event-info">
+                    <span>📅</span> 8 de marzo de 2026
+                </div>
+                <div class="event-info">
+                    <span>🌍</span> Argentina
+                </div>
+                <div class="event-info">
+                    <span>📍</span> Tierra del Fuego
+                </div>
+                <div class="event-info"><span>👤</span> Gravel Argentina</div>
+                <div class="event-actions">
+                    <a href="https://www.gravelargentina.com.ar" target="_blank" class="btn btn-primary">Inscribirse</a>
+                    <a href="https://www.gravelargentina.com.ar" target="_blank" class="btn btn-secondary">Más Info</a>
+                    <button class="btn btn-secondary" style="border: 1px solid var(--primary-color)" onclick="editEvent('16')">✏️ Editar</button>
+                </div>
+            </div>
+        </div><div class="event-card glass">
+            <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?q=80&amp;w=800&amp;auto=format&amp;fit=crop" class="event-flyer" alt="Patagonia Run" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="event-flyer-placeholder" style="display:none">
+                <div class="placeholder-overlay"></div>
+                <span class="placeholder-title">Patagonia Run</span>
+            </div>
+            <div class="event-content">
+                <span class="event-type">Trail running</span>
+                <h2 class="event-title">Patagonia Run</h2>
+                <div class="event-info">
+                    <span>📅</span> 9 de abril de 2026
+                </div>
+                <div class="event-info">
+                    <span>🌍</span> Argentina
+                </div>
+                <div class="event-info">
+                    <span>📍</span> San Martín de los Andes
+                </div>
+                <div class="event-info"><span>👤</span> TMX</div>
+                <div class="event-actions">
+                    <a href="https://www.patagoniarun.com" target="_blank" class="btn btn-primary">Inscribirse</a>
+                    <a href="https://www.patagoniarun.com" target="_blank" class="btn btn-secondary">Más Info</a>
+                    <button class="btn btn-secondary" style="border: 1px solid var(--primary-color)" onclick="editEvent('7')">✏️ Editar</button>
+                </div>
+            </div>
+        </div><div class="event-card glass">
+            <img src="https://images.unsplash.com/photo-1563214878-57e3cc070d6a?q=80&amp;w=800&amp;auto=format&amp;fit=crop" class="event-flyer" alt="Boston Marathon" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display: none;">
+            <div class="event-flyer-placeholder" style="display: flex;">
+                <div class="placeholder-overlay"></div>
+                <span class="placeholder-title">Boston Marathon</span>
+            </div>
+            <div class="event-content">
+                <span class="event-type">Carreras de calle - 42k</span>
+                <h2 class="event-title">Boston Marathon</h2>
+                <div class="event-info">
+                    <span>📅</span> 20 de abril de 2026
+                </div>
+                <div class="event-info">
+                    <span>🌍</span> USA
+                </div>
+                <div class="event-info">
+                    <span>📍</span> Boston
+                </div>
+                <div class="event-info"><span>👤</span> BAA</div>
+                <div class="event-actions">
+                    <a href="https://www.baa.org" target="_blank" class="btn btn-primary">Inscribirse</a>
+                    <a href="https://www.baa.org" target="_blank" class="btn btn-secondary">Más Info</a>
+                    <button class="btn btn-secondary" style="border: 1px solid var(--primary-color)" onclick="editEvent('9')">✏️ Editar</button>
+                </div>
+            </div>
+        </div><div class="event-card glass">
+            <img src="https://images.unsplash.com/photo-1547483238-2cbf88bd14ea?q=80&amp;w=800&amp;auto=format&amp;fit=crop" class="event-flyer" alt="London Marathon" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display: none;">
+            <div class="event-flyer-placeholder" style="display: flex;">
+                <div class="placeholder-overlay"></div>
+                <span class="placeholder-title">London Marathon</span>
+            </div>
+            <div class="event-content">
+                <span class="event-type">Carreras de calle - 42k</span>
+                <h2 class="event-title">London Marathon</h2>
+                <div class="event-info">
+                    <span>📅</span> 26 de abril de 2026
+                </div>
+                <div class="event-info">
+                    <span>🌍</span> Reino Unido
+                </div>
+                <div class="event-info">
+                    <span>📍</span> Londres
+                </div>
+                <div class="event-info"><span>👤</span> TCS</div>
+                <div class="event-actions">
+                    <a href="https://www.tcslondonmarathon.com" target="_blank" class="btn btn-primary">Inscribirse</a>
+                    <a href="https://www.tcslondonmarathon.com" target="_blank" class="btn btn-secondary">Más Info</a>
+                    <button class="btn btn-secondary" style="border: 1px solid var(--primary-color)" onclick="editEvent('mock-1769021070838')">✏️ Editar</button>
+                </div>
+            </div>
+        </div><div class="event-card glass">
+            <img src="https://images.unsplash.com/photo-1541625602330-2277a1cd1f59?q=80&amp;w=800&amp;auto=format&amp;fit=crop" class="event-flyer" alt="Desafío al Valle del Río Pinto" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display: none;">
+            <div class="event-flyer-placeholder" style="display: flex;">
+                <div class="placeholder-overlay"></div>
+                <span class="placeholder-title">Desafío al Valle del Río Pinto</span>
+            </div>
+            <div class="event-content">
+                <span class="event-type">MTB</span>
+                <h2 class="event-title">Desafío al Valle del Río Pinto</h2>
+                <div class="event-info">
+                    <span>📅</span> 3 de mayo de 2026
+                </div>
+                <div class="event-info">
+                    <span>🌍</span> Argentina
+                </div>
+                <div class="event-info">
+                    <span>📍</span> La Cumbre, Córdoba
+                </div>
+                <div class="event-info"><span>👤</span> Club Amigos del Deporte</div>
+                <div class="event-actions">
+                    <a href="https://www.riopinto.com.ar" target="_blank" class="btn btn-primary">Inscribirse</a>
+                    <a href="https://www.riopinto.com.ar" target="_blank" class="btn btn-secondary">Más Info</a>
+                    <button class="btn btn-secondary" style="border: 1px solid var(--primary-color)" onclick="editEvent('3')">✏️ Editar</button>
+                </div>
+            </div>
+        </div><div class="event-card glass">
+            <img src="https://images.unsplash.com/photo-1452626038306-9aae5e071dd3?q=80&amp;w=800&amp;auto=format&amp;fit=crop" class="event-flyer" alt="Maratón de Montevideo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="event-flyer-placeholder" style="display:none">
+                <div class="placeholder-overlay"></div>
+                <span class="placeholder-title">Maratón de Montevideo</span>
+            </div>
+            <div class="event-content">
+                <span class="event-type">Carreras de calle - 42k</span>
+                <h2 class="event-title">Maratón de Montevideo</h2>
+                <div class="event-info">
+                    <span>📅</span> 10 de mayo de 2026
+                </div>
+                <div class="event-info">
+                    <span>🌍</span> Uruguay
+                </div>
+                <div class="event-info">
+                    <span>📍</span> Montevideo
+                </div>
+                <div class="event-info"><span>👤</span> Intendencia de Montevideo</div>
+                <div class="event-actions">
+                    <a href="https://montevideo.gub.ar" target="_blank" class="btn btn-primary">Inscribirse</a>
+                    <a href="https://montevideo.gub.ar/maraton" target="_blank" class="btn btn-secondary">Más Info</a>
+                    <button class="btn btn-secondary" style="border: 1px solid var(--primary-color)" onclick="editEvent('4')">✏️ Editar</button>
+                </div>
+            </div>
+        </div><div class="event-card glass">
+            
+            <div class="event-flyer-placeholder">
+                <div class="placeholder-overlay"></div>
+                <span class="placeholder-title">Competencia RedTickets Deportes</span>
+            </div>
+            <div class="event-content">
+                <span class="event-type">Carreras de calle</span>
+                <h2 class="event-title">Competencia RedTickets Deportes</h2>
+                <div class="event-info">
+                    <span>📅</span> 10 de mayo de 2026
+                </div>
+                <div class="event-info">
+                    <span>🌍</span> Uruguay
+                </div>
+                <div class="event-info">
+                    <span>📍</span> Montevideo
+                </div>
+                <div class="event-info"><span>👤</span> RedTickets Deportes</div>
+                <div class="event-actions">
+                    <a href="https://redtickets.uy/https://redtickets.uy/categoria/2/Deportes" target="_blank" class="btn btn-primary">Inscribirse</a>
+                    <a href="https://redtickets.uy/https://redtickets.uy/categoria/2/Deportes" target="_blank" class="btn btn-secondary">Más Info</a>
+                    <button class="btn btn-secondary" style="border: 1px solid var(--primary-color)" onclick="editEvent('disc-s1-1')">✏️ Editar</button>
+                </div>
+            </div>
+        </div><div class="event-card glass">
+            
+            <div class="event-flyer-placeholder">
+                <div class="placeholder-overlay"></div>
+                <span class="placeholder-title">Competencia Suca Sports</span>
+            </div>
+            <div class="event-content">
+                <span class="event-type">Carreras de calle</span>
+                <h2 class="event-title">Competencia Suca Sports</h2>
+                <div class="event-info">
+                    <span>📅</span> 10 de mayo de 2026
+                </div>
+                <div class="event-info">
+                    <span>🌍</span> Uruguay
+                </div>
+                <div class="event-info">
+                    <span>📍</span> Montevideo
+                </div>
+                <div class="event-info"><span>👤</span> Suca Sports</div>
+                <div class="event-actions">
+                    <a href="https://tiendasucasports.com/" target="_blank" class="btn btn-primary">Inscribirse</a>
+                    <a href="https://tiendasucasports.com/" target="_blank" class="btn btn-secondary">Más Info</a>
+                    <button class="btn btn-secondary" style="border: 1px solid var(--primary-color)" onclick="editEvent('disc-s2-1')">✏️ Editar</button>
+                </div>
+            </div>
+        </div><div class="event-card glass">
+            
+            <div class="event-flyer-placeholder">
+                <div class="placeholder-overlay"></div>
+                <span class="placeholder-title">Competencia ProDeporte</span>
+            </div>
+            <div class="event-content">
+                <span class="event-type">Carreras de calle</span>
+                <h2 class="event-title">Competencia ProDeporte</h2>
+                <div class="event-info">
+                    <span>📅</span> 10 de mayo de 2026
+                </div>
+                <div class="event-info">
+                    <span>🌍</span> Uruguay
+                </div>
+                <div class="event-info">
+                    <span>📍</span> Montevideo
+                </div>
+                <div class="event-info"><span>👤</span> ProDeporte</div>
+                <div class="event-actions">
+                    <a href="https://prodeporte.com.uy/carreras/" target="_blank" class="btn btn-primary">Inscribirse</a>
+                    <a href="https://prodeporte.com.uy/carreras/" target="_blank" class="btn btn-secondary">Más Info</a>
+                    <button class="btn btn-secondary" style="border: 1px solid var(--primary-color)" onclick="editEvent('disc-s1769092995479-1')">✏️ Editar</button>
+                </div>
+            </div>
+        </div><div class="event-card glass">
+            
+            <div class="event-flyer-placeholder">
+                <div class="placeholder-overlay"></div>
+                <span class="placeholder-title">Competencia EnCarreraUY</span>
+            </div>
+            <div class="event-content">
+                <span class="event-type">Carreras de calle</span>
+                <h2 class="event-title">Competencia EnCarreraUY</h2>
+                <div class="event-info">
+                    <span>📅</span> 10 de mayo de 2026
+                </div>
+                <div class="event-info">
+                    <span>🌍</span> Uruguay
+                </div>
+                <div class="event-info">
+                    <span>📍</span> Montevideo
+                </div>
+                <div class="event-info"><span>👤</span> EnCarreraUY</div>
+                <div class="event-actions">
+                    <a href="https://encarrera.uy/" target="_blank" class="btn btn-primary">Inscribirse</a>
+                    <a href="https://encarrera.uy/" target="_blank" class="btn btn-secondary">Más Info</a>
+                    <button class="btn btn-secondary" style="border: 1px solid var(--primary-color)" onclick="editEvent('disc-s1769093345479-1')">✏️ Editar</button>
+                </div>
+            </div>
+        </div><div class="event-card glass">
+            
+            <div class="event-flyer-placeholder">
+                <div class="placeholder-overlay"></div>
+                <span class="placeholder-title">Competencia Kronos</span>
+            </div>
+            <div class="event-content">
+                <span class="event-type">Carreras de calle</span>
+                <h2 class="event-title">Competencia Kronos</h2>
+                <div class="event-info">
+                    <span>📅</span> 10 de mayo de 2026
+                </div>
+                <div class="event-info">
+                    <span>🌍</span> Uruguay
+                </div>
+                <div class="event-info">
+                    <span>📍</span> Montevideo
+                </div>
+                <div class="event-info"><span>👤</span> Kronos</div>
+                <div class="event-actions">
+                    <a href="https://www.kronos.com.uy/?Q=calendario" target="_blank" class="btn btn-primary">Inscribirse</a>
+                    <a href="https://www.kronos.com.uy/?Q=calendario" target="_blank" class="btn btn-secondary">Más Info</a>
+                    <button class="btn btn-secondary" style="border: 1px solid var(--primary-color)" onclick="editEvent('disc-s1769093379915-1')">✏️ Editar</button>
+                </div>
+            </div>
+        </div><div class="event-card glass">
+            
+            <div class="event-flyer-placeholder">
+                <div class="placeholder-overlay"></div>
+                <span class="placeholder-title">Competencia CronoMTB</span>
+            </div>
+            <div class="event-content">
+                <span class="event-type">Carreras de calle</span>
+                <h2 class="event-title">Competencia CronoMTB</h2>
+                <div class="event-info">
+                    <span>📅</span> 10 de mayo de 2026
+                </div>
+                <div class="event-info">
+                    <span>🌍</span> Uruguay
+                </div>
+                <div class="event-info">
+                    <span>📍</span> Montevideo
+                </div>
+                <div class="event-info"><span>👤</span> CronoMTB</div>
+                <div class="event-actions">
+                    <a href="https://cronomtb.uy/" target="_blank" class="btn btn-primary">Inscribirse</a>
+                    <a href="https://cronomtb.uy/" target="_blank" class="btn btn-secondary">Más Info</a>
+                    <button class="btn btn-secondary" style="border: 1px solid var(--primary-color)" onclick="editEvent('disc-s1769093424477-1')">✏️ Editar</button>
+                </div>
+            </div>
+        </div><div class="event-card glass">
+            
+            <div class="event-flyer-placeholder">
+                <div class="placeholder-overlay"></div>
+                <span class="placeholder-title">Competencia DondeCorrerAR</span>
+            </div>
+            <div class="event-content">
+                <span class="event-type">Carreras de calle</span>
+                <h2 class="event-title">Competencia DondeCorrerAR</h2>
+                <div class="event-info">
+                    <span>📅</span> 10 de mayo de 2026
+                </div>
+                <div class="event-info">
+                    <span>🌍</span> Uruguay
+                </div>
+                <div class="event-info">
+                    <span>📍</span> Montevideo
+                </div>
+                <div class="event-info"><span>👤</span> DondeCorrerAR</div>
+                <div class="event-actions">
+                    <a href="https://ar.dondecorrer.com/?gad_source=1&amp;gad_campaignid=22549709488&amp;gbraid=0AAAAA_k0oxyJ2ynzUSM_2JmtZ_s6-MsDh&amp;gclid=CjwKCAiAssfLBhBDEiwAcLpwft5g_Cc6ojBblrmWrAk9HMcTJnPnd6NeWvYdNDT1ZL7YXKatyRyQLRoCK04QAvD_BwE" target="_blank" class="btn btn-primary">Inscribirse</a>
+                    <a href="https://ar.dondecorrer.com/?gad_source=1&amp;gad_campaignid=22549709488&amp;gbraid=0AAAAA_k0oxyJ2ynzUSM_2JmtZ_s6-MsDh&amp;gclid=CjwKCAiAssfLBhBDEiwAcLpwft5g_Cc6ojBblrmWrAk9HMcTJnPnd6NeWvYdNDT1ZL7YXKatyRyQLRoCK04QAvD_BwE" target="_blank" class="btn btn-secondary">Más Info</a>
+                    <button class="btn btn-secondary" style="border: 1px solid var(--primary-color)" onclick="editEvent('disc-s1769094283556-1')">✏️ Editar</button>
+                </div>
+            </div>
+        </div><div class="event-card glass">
+            <img src="https://images.unsplash.com/photo-1593766658052-3286395b8694?q=80&amp;w=800&amp;auto=format&amp;fit=crop" class="event-flyer" alt="Gravel Series - Buenos Aires" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display: none;">
+            <div class="event-flyer-placeholder" style="display: flex;">
+                <div class="placeholder-overlay"></div>
+                <span class="placeholder-title">Gravel Series - Buenos Aires</span>
+            </div>
+            <div class="event-content">
+                <span class="event-type">Gravel</span>
+                <h2 class="event-title">Gravel Series - Buenos Aires</h2>
+                <div class="event-info">
+                    <span>📅</span> 24 de mayo de 2026
+                </div>
+                <div class="event-info">
+                    <span>🌍</span> Argentina
+                </div>
+                <div class="event-info">
+                    <span>📍</span> San Antonio de Areco
+                </div>
+                <div class="event-info"><span>👤</span> Gravel Series AR</div>
+                <div class="event-actions">
+                    <a href="https://www.gravelseries.com.ar" target="_blank" class="btn btn-primary">Inscribirse</a>
+                    <a href="https://www.gravelseries.com.ar" target="_blank" class="btn btn-secondary">Más Info</a>
+                    <button class="btn btn-secondary" style="border: 1px solid var(--primary-color)" onclick="editEvent('17')">✏️ Editar</button>
+                </div>
+            </div>
+        </div><div class="event-card glass">
+            <img src="https://images.unsplash.com/photo-1530549387631-6c129c16999a?q=80&amp;w=800&amp;auto=format&amp;fit=crop" class="event-flyer" alt="Ironman Brasil" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display: none;">
+            <div class="event-flyer-placeholder" style="display: flex;">
+                <div class="placeholder-overlay"></div>
+                <span class="placeholder-title">Ironman Brasil</span>
+            </div>
+            <div class="event-content">
+                <span class="event-type">Triatlón</span>
+                <h2 class="event-title">Ironman Brasil</h2>
+                <div class="event-info">
+                    <span>📅</span> 31 de mayo de 2026
+                </div>
+                <div class="event-info">
+                    <span>🌍</span> Brasil
+                </div>
+                <div class="event-info">
+                    <span>📍</span> Florianópolis
+                </div>
+                <div class="event-info"><span>👤</span> Ironman Group</div>
+                <div class="event-actions">
+                    <a href="https://www.ironman.com/im-brazil" target="_blank" class="btn btn-primary">Inscribirse</a>
+                    <a href="https://www.ironman.com/im-brazil" target="_blank" class="btn btn-secondary">Más Info</a>
+                    <button class="btn btn-secondary" style="border: 1px solid var(--primary-color)" onclick="editEvent('6')">✏️ Editar</button>
+                </div>
+            </div>
+        </div><div class="event-card glass">
+            <img src="https://images.unsplash.com/photo-1548690312-e3b507d17a47?q=80&amp;w=800&amp;auto=format&amp;fit=crop" class="event-flyer" alt="Maratón de Río de Janeiro" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display: none;">
+            <div class="event-flyer-placeholder" style="display: flex;">
+                <div class="placeholder-overlay"></div>
+                <span class="placeholder-title">Maratón de Río de Janeiro</span>
+            </div>
+            <div class="event-content">
+                <span class="event-type">Carreras de calle - 42k</span>
+                <h2 class="event-title">Maratón de Río de Janeiro</h2>
+                <div class="event-info">
+                    <span>📅</span> 14 de junio de 2026
+                </div>
+                <div class="event-info">
+                    <span>🌍</span> Brasil
+                </div>
+                <div class="event-info">
+                    <span>📍</span> Río de Janeiro
+                </div>
+                <div class="event-info"><span>👤</span> Maratona do Río</div>
+                <div class="event-actions">
+                    <a href="https://www.maratonadorio.com.br" target="_blank" class="btn btn-primary">Inscribirse</a>
+                    <a href="https://www.maratonadorio.com.br" target="_blank" class="btn btn-secondary">Más Info</a>
+                    <button class="btn btn-secondary" style="border: 1px solid var(--primary-color)" onclick="editEvent('5')">✏️ Editar</button>
+                </div>
+            </div>
+        </div><div class="event-card glass">
+            
+            <div class="event-flyer-placeholder">
+                <div class="placeholder-overlay"></div>
+                <span class="placeholder-title">Gran Fondo RedTickets Deportes</span>
+            </div>
+            <div class="event-content">
+                <span class="event-type">Ciclismo</span>
+                <h2 class="event-title">Gran Fondo RedTickets Deportes</h2>
+                <div class="event-info">
+                    <span>📅</span> 14 de junio de 2026
+                </div>
+                <div class="event-info">
+                    <span>🌍</span> Uruguay
+                </div>
+                <div class="event-info">
+                    <span>📍</span> Punta del Este
+                </div>
+                <div class="event-info"><span>👤</span> RedTickets Deportes</div>
+                <div class="event-actions">
+                    <a href="https://redtickets.uy/https://redtickets.uy/categoria/2/Deportes" target="_blank" class="btn btn-primary">Inscribirse</a>
+                    <a href="https://redtickets.uy/https://redtickets.uy/categoria/2/Deportes" target="_blank" class="btn btn-secondary">Más Info</a>
+                    <button class="btn btn-secondary" style="border: 1px solid var(--primary-color)" onclick="editEvent('disc-s1-2')">✏️ Editar</button>
+                </div>
+            </div>
+        </div><div class="event-card glass">
+            
+            <div class="event-flyer-placeholder">
+                <div class="placeholder-overlay"></div>
+                <span class="placeholder-title">Gran Fondo Suca Sports</span>
+            </div>
+            <div class="event-content">
+                <span class="event-type">Ciclismo</span>
+                <h2 class="event-title">Gran Fondo Suca Sports</h2>
+                <div class="event-info">
+                    <span>📅</span> 14 de junio de 2026
+                </div>
+                <div class="event-info">
+                    <span>🌍</span> Uruguay
+                </div>
+                <div class="event-info">
+                    <span>📍</span> Punta del Este
+                </div>
+                <div class="event-info"><span>👤</span> Suca Sports</div>
+                <div class="event-actions">
+                    <a href="https://tiendasucasports.com/" target="_blank" class="btn btn-primary">Inscribirse</a>
+                    <a href="https://tiendasucasports.com/" target="_blank" class="btn btn-secondary">Más Info</a>
+                    <button class="btn btn-secondary" style="border: 1px solid var(--primary-color)" onclick="editEvent('disc-s2-2')">✏️ Editar</button>
+                </div>
+            </div>
+        </div><div class="event-card glass">
+            
+            <div class="event-flyer-placeholder">
+                <div class="placeholder-overlay"></div>
+                <span class="placeholder-title">Gran Fondo ProDeporte</span>
+            </div>
+            <div class="event-content">
+                <span class="event-type">Ciclismo</span>
+                <h2 class="event-title">Gran Fondo ProDeporte</h2>
+                <div class="event-info">
+                    <span>📅</span> 14 de junio de 2026
+                </div>
+                <div class="event-info">
+                    <span>🌍</span> Uruguay
+                </div>
+                <div class="event-info">
+                    <span>📍</span> Punta del Este
+                </div>
+                <div class="event-info"><span>👤</span> ProDeporte</div>
+                <div class="event-actions">
+                    <a href="https://prodeporte.com.uy/carreras/" target="_blank" class="btn btn-primary">Inscribirse</a>
+                    <a href="https://prodeporte.com.uy/carreras/" target="_blank" class="btn btn-secondary">Más Info</a>
+                    <button class="btn btn-secondary" style="border: 1px solid var(--primary-color)" onclick="editEvent('disc-s1769092995479-2')">✏️ Editar</button>
+                </div>
+            </div>
+        </div><div class="event-card glass">
+            
+            <div class="event-flyer-placeholder">
+                <div class="placeholder-overlay"></div>
+                <span class="placeholder-title">Gran Fondo EnCarreraUY</span>
+            </div>
+            <div class="event-content">
+                <span class="event-type">Ciclismo</span>
+                <h2 class="event-title">Gran Fondo EnCarreraUY</h2>
+                <div class="event-info">
+                    <span>📅</span> 14 de junio de 2026
+                </div>
+                <div class="event-info">
+                    <span>🌍</span> Uruguay
+                </div>
+                <div class="event-info">
+                    <span>📍</span> Punta del Este
+                </div>
+                <div class="event-info"><span>👤</span> EnCarreraUY</div>
+                <div class="event-actions">
+                    <a href="https://encarrera.uy/" target="_blank" class="btn btn-primary">Inscribirse</a>
+                    <a href="https://encarrera.uy/" target="_blank" class="btn btn-secondary">Más Info</a>
+                    <button class="btn btn-secondary" style="border: 1px solid var(--primary-color)" onclick="editEvent('disc-s1769093345479-2')">✏️ Editar</button>
+                </div>
+            </div>
+        </div><div class="event-card glass">
+            
+            <div class="event-flyer-placeholder">
+                <div class="placeholder-overlay"></div>
+                <span class="placeholder-title">Gran Fondo Kronos</span>
+            </div>
+            <div class="event-content">
+                <span class="event-type">Ciclismo</span>
+                <h2 class="event-title">Gran Fondo Kronos</h2>
+                <div class="event-info">
+                    <span>📅</span> 14 de junio de 2026
+                </div>
+                <div class="event-info">
+                    <span>🌍</span> Uruguay
+                </div>
+                <div class="event-info">
+                    <span>📍</span> Punta del Este
+                </div>
+                <div class="event-info"><span>👤</span> Kronos</div>
+                <div class="event-actions">
+                    <a href="https://www.kronos.com.uy/?Q=calendario" target="_blank" class="btn btn-primary">Inscribirse</a>
+                    <a href="https://www.kronos.com.uy/?Q=calendario" target="_blank" class="btn btn-secondary">Más Info</a>
+                    <button class="btn btn-secondary" style="border: 1px solid var(--primary-color)" onclick="editEvent('disc-s1769093379915-2')">✏️ Editar</button>
+                </div>
+            </div>
+        </div><div class="event-card glass">
+            
+            <div class="event-flyer-placeholder">
+                <div class="placeholder-overlay"></div>
+                <span class="placeholder-title">Gran Fondo CronoMTB</span>
+            </div>
+            <div class="event-content">
+                <span class="event-type">Ciclismo</span>
+                <h2 class="event-title">Gran Fondo CronoMTB</h2>
+                <div class="event-info">
+                    <span>📅</span> 14 de junio de 2026
+                </div>
+                <div class="event-info">
+                    <span>🌍</span> Uruguay
+                </div>
+                <div class="event-info">
+                    <span>📍</span> Punta del Este
+                </div>
+                <div class="event-info"><span>👤</span> CronoMTB</div>
+                <div class="event-actions">
+                    <a href="https://cronomtb.uy/" target="_blank" class="btn btn-primary">Inscribirse</a>
+                    <a href="https://cronomtb.uy/" target="_blank" class="btn btn-secondary">Más Info</a>
+                    <button class="btn btn-secondary" style="border: 1px solid var(--primary-color)" onclick="editEvent('disc-s1769093424477-2')">✏️ Editar</button>
+                </div>
+            </div>
+        </div><div class="event-card glass">
+            
+            <div class="event-flyer-placeholder">
+                <div class="placeholder-overlay"></div>
+                <span class="placeholder-title">Gran Fondo DondeCorrerAR</span>
+            </div>
+            <div class="event-content">
+                <span class="event-type">Ciclismo</span>
+                <h2 class="event-title">Gran Fondo DondeCorrerAR</h2>
+                <div class="event-info">
+                    <span>📅</span> 14 de junio de 2026
+                </div>
+                <div class="event-info">
+                    <span>🌍</span> Uruguay
+                </div>
+                <div class="event-info">
+                    <span>📍</span> Punta del Este
+                </div>
+                <div class="event-info"><span>👤</span> DondeCorrerAR</div>
+                <div class="event-actions">
+                    <a href="https://ar.dondecorrer.com/?gad_source=1&amp;gad_campaignid=22549709488&amp;gbraid=0AAAAA_k0oxyJ2ynzUSM_2JmtZ_s6-MsDh&amp;gclid=CjwKCAiAssfLBhBDEiwAcLpwft5g_Cc6ojBblrmWrAk9HMcTJnPnd6NeWvYdNDT1ZL7YXKatyRyQLRoCK04QAvD_BwE" target="_blank" class="btn btn-primary">Inscribirse</a>
+                    <a href="https://ar.dondecorrer.com/?gad_source=1&amp;gad_campaignid=22549709488&amp;gbraid=0AAAAA_k0oxyJ2ynzUSM_2JmtZ_s6-MsDh&amp;gclid=CjwKCAiAssfLBhBDEiwAcLpwft5g_Cc6ojBblrmWrAk9HMcTJnPnd6NeWvYdNDT1ZL7YXKatyRyQLRoCK04QAvD_BwE" target="_blank" class="btn btn-secondary">Más Info</a>
+                    <button class="btn btn-secondary" style="border: 1px solid var(--primary-color)" onclick="editEvent('disc-s1769094283556-2')">✏️ Editar</button>
+                </div>
+            </div>
+        </div><div class="event-card glass">
+            <img src="https://images.unsplash.com/photo-1530549387074-dcf46c57fcde?q=80&amp;w=800" class="event-flyer" alt="Evento de Finishers BR" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display: none;">
+            <div class="event-flyer-placeholder" style="display: flex;">
+                <div class="placeholder-overlay"></div>
+                <span class="placeholder-title">Evento de Finishers BR</span>
+            </div>
+            <div class="event-content">
+                <span class="event-type">Carreras de calle</span>
+                <h2 class="event-title">Evento de Finishers BR</h2>
+                <div class="event-info">
+                    <span>📅</span> 20 de junio de 2026
+                </div>
+                <div class="event-info">
+                    <span>🌍</span> Uruguay
+                </div>
+                <div class="event-info">
+                    <span>📍</span> Rocha
+                </div>
+                <div class="event-info"><span>👤</span> Finishers BR</div>
+                <div class="event-actions">
+                    <a href="https://www.finishers.com/es/d/america-del-sur/brasil" target="_blank" class="btn btn-primary">Inscribirse</a>
+                    <a href="https://www.finishers.com/es/d/america-del-sur/brasil" target="_blank" class="btn btn-secondary">Más Info</a>
+                    <button class="btn btn-secondary" style="border: 1px solid var(--primary-color)" onclick="editEvent('disc-s1769094693669-1')">✏️ Editar</button>
+                </div>
+            </div>
+        </div><div class="event-card glass">
+            <img src="https://images.unsplash.com/photo-1530549387074-dcf46c57fcde?q=80&amp;w=800" class="event-flyer" alt="Evento de Ahotu BR" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display: none;">
+            <div class="event-flyer-placeholder" style="display: flex;">
+                <div class="placeholder-overlay"></div>
+                <span class="placeholder-title">Evento de Ahotu BR</span>
+            </div>
+            <div class="event-content">
+                <span class="event-type">Carreras de calle</span>
+                <h2 class="event-title">Evento de Ahotu BR</h2>
+                <div class="event-info">
+                    <span>📅</span> 20 de junio de 2026
+                </div>
+                <div class="event-info">
+                    <span>🌍</span> Uruguay
+                </div>
+                <div class="event-info">
+                    <span>📍</span> Rocha
+                </div>
+                <div class="event-info"><span>👤</span> Ahotu BR</div>
+                <div class="event-actions">
+                    <a href="https://www.ahotu.com/es/calendario/brasil?sports=bicicleta-y-carrera,running,ciclismo,dog-run,ciclocross,ciclismo-de-montana,trail-running,bicicleta-de-gravel,duatlon,triatlon" target="_blank" class="btn btn-primary">Inscribirse</a>
+                    <a href="https://www.ahotu.com/es/calendario/brasil?sports=bicicleta-y-carrera,running,ciclismo,dog-run,ciclocross,ciclismo-de-montana,trail-running,bicicleta-de-gravel,duatlon,triatlon" target="_blank" class="btn btn-secondary">Más Info</a>
+                    <button class="btn btn-secondary" style="border: 1px solid var(--primary-color)" onclick="editEvent('disc-s1769094769241-1')">✏️ Editar</button>
+                </div>
+            </div>
+        </div><div class="event-card glass">
+            <img src="https://images.unsplash.com/photo-1530549387074-dcf46c57fcde?q=80&amp;w=800" class="event-flyer" alt="Evento de TicketSports" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display: none;">
+            <div class="event-flyer-placeholder" style="display: flex;">
+                <div class="placeholder-overlay"></div>
+                <span class="placeholder-title">Evento de TicketSports</span>
+            </div>
+            <div class="event-content">
+                <span class="event-type">Carreras de calle</span>
+                <h2 class="event-title">Evento de TicketSports</h2>
+                <div class="event-info">
+                    <span>📅</span> 20 de junio de 2026
+                </div>
+                <div class="event-info">
+                    <span>🌍</span> Uruguay
+                </div>
+                <div class="event-info">
+                    <span>📍</span> Rocha
+                </div>
+                <div class="event-info"><span>👤</span> TicketSports</div>
+                <div class="event-actions">
+                    <a href="https://www.ticketsports.com.uy/Calendario" target="_blank" class="btn btn-primary">Inscribirse</a>
+                    <a href="https://www.ticketsports.com.uy/Calendario" target="_blank" class="btn btn-secondary">Más Info</a>
+                    <button class="btn btn-secondary" style="border: 1px solid var(--primary-color)" onclick="editEvent('disc-s1769094927393-1')">✏️ Editar</button>
+                </div>
+            </div>
+        </div><div class="event-card glass">
+            <img src="https://images.unsplash.com/photo-1530549387074-dcf46c57fcde?q=80&amp;w=800" class="event-flyer" alt="Evento de MTB Calendario" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display: none;">
+            <div class="event-flyer-placeholder" style="display: flex;">
+                <div class="placeholder-overlay"></div>
+                <span class="placeholder-title">Evento de MTB Calendario</span>
+            </div>
+            <div class="event-content">
+                <span class="event-type">Carreras de calle</span>
+                <h2 class="event-title">Evento de MTB Calendario</h2>
+                <div class="event-info">
+                    <span>📅</span> 20 de junio de 2026
+                </div>
+                <div class="event-info">
+                    <span>🌍</span> Uruguay
+                </div>
+                <div class="event-info">
+                    <span>📍</span> Rocha
+                </div>
+                <div class="event-info"><span>👤</span> MTB Calendario</div>
+                <div class="event-actions">
+                    <a href="https://mtbcalendario.uy/proximas/" target="_blank" class="btn btn-primary">Inscribirse</a>
+                    <a href="https://mtbcalendario.uy/proximas/" target="_blank" class="btn btn-secondary">Más Info</a>
+                    <button class="btn btn-secondary" style="border: 1px solid var(--primary-color)" onclick="editEvent('disc-s1769094947881-1')">✏️ Editar</button>
+                </div>
+            </div>
+        </div><div class="event-card glass">
+            <img src="https://images.unsplash.com/photo-1544191696-102dbdaeeaa0?q=80&amp;w=800&amp;auto=format&amp;fit=crop" class="event-flyer" alt="Tour de France 2026" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="event-flyer-placeholder" style="display:none">
+                <div class="placeholder-overlay"></div>
+                <span class="placeholder-title">Tour de France 2026</span>
+            </div>
+            <div class="event-content">
+                <span class="event-type">Ciclismo de ruta</span>
+                <h2 class="event-title">Tour de France 2026</h2>
+                <div class="event-info">
+                    <span>📅</span> 4 de julio de 2026
+                </div>
+                <div class="event-info">
+                    <span>🌍</span> Francia
+                </div>
+                <div class="event-info">
+                    <span>📍</span> Lille
+                </div>
+                <div class="event-info"><span>👤</span> A.S.O.</div>
+                <div class="event-actions">
+                    <a href="https://www.letour.fr" target="_blank" class="btn btn-primary">Inscribirse</a>
+                    <a href="https://www.letour.fr" target="_blank" class="btn btn-secondary">Más Info</a>
+                    <button class="btn btn-secondary" style="border: 1px solid var(--primary-color)" onclick="editEvent('mock-1769022062701')">✏️ Editar</button>
+                </div>
+            </div>
+        </div><div class="event-card glass">
+            <img src="https://images.unsplash.com/photo-1541625602330-2277a1cd1f59?q=80&amp;w=800" class="event-flyer" alt="Circuito MTB Finishers BR" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display: none;">
+            <div class="event-flyer-placeholder" style="display: flex;">
+                <div class="placeholder-overlay"></div>
+                <span class="placeholder-title">Circuito MTB Finishers BR</span>
+            </div>
+            <div class="event-content">
+                <span class="event-type">MTB</span>
+                <h2 class="event-title">Circuito MTB Finishers BR</h2>
+                <div class="event-info">
+                    <span>📅</span> 12 de julio de 2026
+                </div>
+                <div class="event-info">
+                    <span>🌍</span> Uruguay
+                </div>
+                <div class="event-info">
+                    <span>📍</span> Flores
+                </div>
+                <div class="event-info"><span>👤</span> Finishers BR</div>
+                <div class="event-actions">
+                    <a href="https://www.finishers.com/es/d/america-del-sur/brasil" target="_blank" class="btn btn-primary">Inscribirse</a>
+                    <a href="https://www.finishers.com/es/d/america-del-sur/brasil" target="_blank" class="btn btn-secondary">Más Info</a>
+                    <button class="btn btn-secondary" style="border: 1px solid var(--primary-color)" onclick="editEvent('disc-s1769094693669-2')">✏️ Editar</button>
+                </div>
+            </div>
+        </div><div class="event-card glass">
+            <img src="https://images.unsplash.com/photo-1541625602330-2277a1cd1f59?q=80&amp;w=800" class="event-flyer" alt="Circuito MTB Ahotu BR" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display: none;">
+            <div class="event-flyer-placeholder" style="display: flex;">
+                <div class="placeholder-overlay"></div>
+                <span class="placeholder-title">Circuito MTB Ahotu BR</span>
+            </div>
+            <div class="event-content">
+                <span class="event-type">MTB</span>
+                <h2 class="event-title">Circuito MTB Ahotu BR</h2>
+                <div class="event-info">
+                    <span>📅</span> 12 de julio de 2026
+                </div>
+                <div class="event-info">
+                    <span>🌍</span> Uruguay
+                </div>
+                <div class="event-info">
+                    <span>📍</span> Flores
+                </div>
+                <div class="event-info"><span>👤</span> Ahotu BR</div>
+                <div class="event-actions">
+                    <a href="https://www.ahotu.com/es/calendario/brasil?sports=bicicleta-y-carrera,running,ciclismo,dog-run,ciclocross,ciclismo-de-montana,trail-running,bicicleta-de-gravel,duatlon,triatlon" target="_blank" class="btn btn-primary">Inscribirse</a>
+                    <a href="https://www.ahotu.com/es/calendario/brasil?sports=bicicleta-y-carrera,running,ciclismo,dog-run,ciclocross,ciclismo-de-montana,trail-running,bicicleta-de-gravel,duatlon,triatlon" target="_blank" class="btn btn-secondary">Más Info</a>
+                    <button class="btn btn-secondary" style="border: 1px solid var(--primary-color)" onclick="editEvent('disc-s1769094769241-2')">✏️ Editar</button>
+                </div>
+            </div>
+        </div><div class="event-card glass">
+            <img src="https://images.unsplash.com/photo-1541625602330-2277a1cd1f59?q=80&amp;w=800" class="event-flyer" alt="Circuito MTB TicketSports" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display: none;">
+            <div class="event-flyer-placeholder" style="display: flex;">
+                <div class="placeholder-overlay"></div>
+                <span class="placeholder-title">Circuito MTB TicketSports</span>
+            </div>
+            <div class="event-content">
+                <span class="event-type">MTB</span>
+                <h2 class="event-title">Circuito MTB TicketSports</h2>
+                <div class="event-info">
+                    <span>📅</span> 12 de julio de 2026
+                </div>
+                <div class="event-info">
+                    <span>🌍</span> Uruguay
+                </div>
+                <div class="event-info">
+                    <span>📍</span> Flores
+                </div>
+                <div class="event-info"><span>👤</span> TicketSports</div>
+                <div class="event-actions">
+                    <a href="https://www.ticketsports.com.uy/Calendario" target="_blank" class="btn btn-primary">Inscribirse</a>
+                    <a href="https://www.ticketsports.com.uy/Calendario" target="_blank" class="btn btn-secondary">Más Info</a>
+                    <button class="btn btn-secondary" style="border: 1px solid var(--primary-color)" onclick="editEvent('disc-s1769094927393-2')">✏️ Editar</button>
+                </div>
+            </div>
+        </div><div class="event-card glass">
+            <img src="https://images.unsplash.com/photo-1541625602330-2277a1cd1f59?q=80&amp;w=800" class="event-flyer" alt="Circuito MTB MTB Calendario" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display: none;">
+            <div class="event-flyer-placeholder" style="display: flex;">
+                <div class="placeholder-overlay"></div>
+                <span class="placeholder-title">Circuito MTB MTB Calendario</span>
+            </div>
+            <div class="event-content">
+                <span class="event-type">MTB</span>
+                <h2 class="event-title">Circuito MTB MTB Calendario</h2>
+                <div class="event-info">
+                    <span>📅</span> 12 de julio de 2026
+                </div>
+                <div class="event-info">
+                    <span>🌍</span> Uruguay
+                </div>
+                <div class="event-info">
+                    <span>📍</span> Flores
+                </div>
+                <div class="event-info"><span>👤</span> MTB Calendario</div>
+                <div class="event-actions">
+                    <a href="https://mtbcalendario.uy/proximas/" target="_blank" class="btn btn-primary">Inscribirse</a>
+                    <a href="https://mtbcalendario.uy/proximas/" target="_blank" class="btn btn-secondary">Más Info</a>
+                    <button class="btn btn-secondary" style="border: 1px solid var(--primary-color)" onclick="editEvent('disc-s1769094947881-2')">✏️ Editar</button>
+                </div>
+            </div>
+        </div><div class="event-card glass">
+            <img src="https://images.unsplash.com/photo-1532444458054-01a7dd3e9fca?q=80&amp;w=800&amp;auto=format&amp;fit=crop" class="event-flyer" alt="21k de Buenos Aires" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="event-flyer-placeholder" style="display:none">
+                <div class="placeholder-overlay"></div>
+                <span class="placeholder-title">21k de Buenos Aires</span>
+            </div>
+            <div class="event-content">
+                <span class="event-type">Carreras de calle - 21k</span>
+                <h2 class="event-title">21k de Buenos Aires</h2>
+                <div class="event-info">
+                    <span>📅</span> 23 de agosto de 2026
+                </div>
+                <div class="event-info">
+                    <span>🌍</span> Argentina
+                </div>
+                <div class="event-info">
+                    <span>📍</span> Buenos Aires
+                </div>
+                <div class="event-info"><span>👤</span> Ñandú</div>
+                <div class="event-actions">
+                    <a href="https://www.maratondebuenosaires.com" target="_blank" class="btn btn-primary">Inscribirse</a>
+                    <a href="https://www.instagram.com/maratondebuenosaires/" target="_blank" class="btn btn-secondary">Más Info</a>
+                    <button class="btn btn-secondary" style="border: 1px solid var(--primary-color)" onclick="editEvent('1')">✏️ Editar</button>
+                </div>
+            </div>
+        </div><div class="event-card glass">
+            <img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?q=80&amp;w=800&amp;auto=format&amp;fit=crop" class="event-flyer" alt="Maratón de Buenos Aires" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="event-flyer-placeholder" style="display:none">
+                <div class="placeholder-overlay"></div>
+                <span class="placeholder-title">Maratón de Buenos Aires</span>
+            </div>
+            <div class="event-content">
+                <span class="event-type">Carreras de calle - 42k</span>
+                <h2 class="event-title">Maratón de Buenos Aires</h2>
+                <div class="event-info">
+                    <span>📅</span> 20 de septiembre de 2026
+                </div>
+                <div class="event-info">
+                    <span>🌍</span> Argentina
+                </div>
+                <div class="event-info">
+                    <span>📍</span> Buenos Aires
+                </div>
+                <div class="event-info"><span>👤</span> Ñandú</div>
+                <div class="event-actions">
+                    <a href="https://www.maratondebuenosaires.com" target="_blank" class="btn btn-primary">Inscribirse</a>
+                    <a href="https://www.maratondebuenosaires.com" target="_blank" class="btn btn-secondary">Más Info</a>
+                    <button class="btn btn-secondary" style="border: 1px solid var(--primary-color)" onclick="editEvent('2')">✏️ Editar</button>
+                </div>
+            </div>
+        </div><div class="event-card glass">
+            <img src="https://images.unsplash.com/photo-1532444458054-01a7dd3e9fca?q=80&amp;w=800&amp;auto=format&amp;fit=crop" class="event-flyer" alt="Berlin Marathon" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="event-flyer-placeholder" style="display:none">
+                <div class="placeholder-overlay"></div>
+                <span class="placeholder-title">Berlin Marathon</span>
+            </div>
+            <div class="event-content">
+                <span class="event-type">Carreras de calle - 42k</span>
+                <h2 class="event-title">Berlin Marathon</h2>
+                <div class="event-info">
+                    <span>📅</span> 27 de septiembre de 2026
+                </div>
+                <div class="event-info">
+                    <span>🌍</span> Alemania
+                </div>
+                <div class="event-info">
+                    <span>📍</span> Berlin
+                </div>
+                <div class="event-info"><span>👤</span> SCC Events</div>
+                <div class="event-actions">
+                    <a href="https://www.bmw-berlin-marathon.com" target="_blank" class="btn btn-primary">Inscribirse</a>
+                    <a href="https://www.bmw-berlin-marathon.com" target="_blank" class="btn btn-secondary">Más Info</a>
+                    <button class="btn btn-secondary" style="border: 1px solid var(--primary-color)" onclick="editEvent('10')">✏️ Editar</button>
+                </div>
+            </div>
+        </div><div class="event-card glass">
+            <img src="https://images.unsplash.com/photo-1544923246-77307dd654ca?q=80&amp;w=800&amp;auto=format&amp;fit=crop" class="event-flyer" alt="Ironman 70.3 Uruguay" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display: none;">
+            <div class="event-flyer-placeholder" style="display: flex;">
+                <div class="placeholder-overlay"></div>
+                <span class="placeholder-title">Ironman 70.3 Uruguay</span>
+            </div>
+            <div class="event-content">
+                <span class="event-type">Triatlón</span>
+                <h2 class="event-title">Ironman 70.3 Uruguay</h2>
+                <div class="event-info">
+                    <span>📅</span> 1 de noviembre de 2026
+                </div>
+                <div class="event-info">
+                    <span>🌍</span> Uruguay
+                </div>
+                <div class="event-info">
+                    <span>📍</span> Punta del Este
+                </div>
+                <div class="event-info"><span>👤</span> Ironman Group</div>
+                <div class="event-actions">
+                    <a href="https://www.ironman.com" target="_blank" class="btn btn-primary">Inscribirse</a>
+                    <a href="https://www.ironman.com" target="_blank" class="btn btn-secondary">Más Info</a>
+                    <button class="btn btn-secondary" style="border: 1px solid var(--primary-color)" onclick="editEvent('11')">✏️ Editar</button>
+                </div>
+            </div>
+        </div><div class="event-card glass">
+            <img src="https://images.unsplash.com/photo-1564349683136-77e08bef1ef1?q=80&amp;w=800&amp;auto=format&amp;fit=crop" class="event-flyer" alt="New York City Marathon" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" style="display: none;">
+            <div class="event-flyer-placeholder" style="display: flex;">
+                <div class="placeholder-overlay"></div>
+                <span class="placeholder-title">New York City Marathon</span>
+            </div>
+            <div class="event-content">
+                <span class="event-type">Carreras de calle - 42k</span>
+                <h2 class="event-title">New York City Marathon</h2>
+                <div class="event-info">
+                    <span>📅</span> 1 de noviembre de 2026
+                </div>
+                <div class="event-info">
+                    <span>🌍</span> USA
+                </div>
+                <div class="event-info">
+                    <span>📍</span> New York
+                </div>
+                <div class="event-info"><span>👤</span> NYRR</div>
+                <div class="event-actions">
+                    <a href="https://www.nyrr.org" target="_blank" class="btn btn-primary">Inscribirse</a>
+                    <a href="https://www.nyrr.org" target="_blank" class="btn btn-secondary">Más Info</a>
+                    <button class="btn btn-secondary" style="border: 1px solid var(--primary-color)" onclick="editEvent('12')">✏️ Editar</button>
+                </div>
+            </div>
+        </div><div class="event-card glass">
+            <img src="https://images.unsplash.com/photo-1452626038306-9aae5e071dd3?q=80&amp;w=800&amp;auto=format&amp;fit=crop" class="event-flyer" alt="Maratón de San Silvestre" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="event-flyer-placeholder" style="display:none">
+                <div class="placeholder-overlay"></div>
+                <span class="placeholder-title">Maratón de San Silvestre</span>
+            </div>
+            <div class="event-content">
+                <span class="event-type">Carreras de calle - 15k</span>
+                <h2 class="event-title">Maratón de San Silvestre</h2>
+                <div class="event-info">
+                    <span>📅</span> 31 de diciembre de 2026
+                </div>
+                <div class="event-info">
+                    <span>🌍</span> Brasil
+                </div>
+                <div class="event-info">
+                    <span>📍</span> São Paulo
+                </div>
+                <div class="event-info"><span>👤</span> Gazeta Esportiva</div>
+                <div class="event-actions">
+                    <a href="https://www.sansilvestre.com.br" target="_blank" class="btn btn-primary">Inscribirse</a>
+                    <a href="https://www.sansilvestre.com.br" target="_blank" class="btn btn-secondary">Más Info</a>
+                    <button class="btn btn-secondary" style="border: 1px solid var(--primary-color)" onclick="editEvent('8')">✏️ Editar</button>
+                </div>
+            </div>
+        </div></section>
+    </main>
+
+    <!-- Admin Trigger -->
+    <div class="admin-trigger" id="admin-trigger" title="Panel Administrador" style="display: flex;">
+        <svg fill="white" width="24" height="24" viewBox="0 0 24 24">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"></path>
+        </svg>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal-overlay" id="auth-modal" style="display: none;">
+        <div class="modal-content glass">
+            <div class="modal-header">
+                <h2>Acceso Administrador</h2>
+                <span class="close-modal">×</span>
+            </div>
+            <div class="form-group">
+                <label>Contraseña</label>
+                <input type="password" id="admin-password" placeholder="Introduce la contraseña...">
+            </div>
+            <button class="btn btn-primary" id="btn-login" style="width: 100%;">ENTRAR</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="admin-panel" style="display: flex;">
+        <div class="modal-content glass" style="max-width: 900px;">
+            <div class="modal-header">
+                <h2>Panel de Administración</h2>
+                <span class="close-modal">×</span>
+            </div>
+
+            <div class="admin-tabs">
+                <button class="tab-btn" data-tab="tab-events">Eventos</button>
+                <button class="tab-btn" data-tab="tab-users">Usuarios</button>
+                <button class="tab-btn" data-tab="tab-database">Base de Datos</button>
+                <button class="tab-btn" data-tab="tab-sources">Fuentes</button>
+                <button class="tab-btn" data-tab="tab-apps">Aplicaciones</button>
+                <button class="tab-btn active" data-tab="tab-host">Alojamiento</button>
+            </div>
+
+            <div id="tab-events" class="tab-content">
+                <button class="btn btn-primary" id="btn-new-event" style="margin-bottom: 2rem;">+ NUEVO EVENTO</button>
+                <div id="admin-event-list"><div style="padding: 1rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <strong>21k de Buenos Aires</strong><br>
+                <small>2026-08-23 | Argentina | Carreras de calle - 21k</small>
+            </div>
+            <div>
+                <button class="btn btn-secondary btn-sm" onclick="editEvent('1')">Editar</button>
+                <button class="btn btn-secondary btn-sm" style="color: #ff4d4d" onclick="deleteEvent('1')">Eliminar</button>
+            </div>
+        </div><div style="padding: 1rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <strong>Maratón de Buenos Aires</strong><br>
+                <small>2026-09-20 | Argentina | Carreras de calle - 42k</small>
+            </div>
+            <div>
+                <button class="btn btn-secondary btn-sm" onclick="editEvent('2')">Editar</button>
+                <button class="btn btn-secondary btn-sm" style="color: #ff4d4d" onclick="deleteEvent('2')">Eliminar</button>
+            </div>
+        </div><div style="padding: 1rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <strong>Desafío al Valle del Río Pinto</strong><br>
+                <small>2026-05-03 | Argentina | MTB</small>
+            </div>
+            <div>
+                <button class="btn btn-secondary btn-sm" onclick="editEvent('3')">Editar</button>
+                <button class="btn btn-secondary btn-sm" style="color: #ff4d4d" onclick="deleteEvent('3')">Eliminar</button>
+            </div>
+        </div><div style="padding: 1rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <strong>Maratón de Montevideo</strong><br>
+                <small>2026-05-10 | Uruguay | Carreras de calle - 42k</small>
+            </div>
+            <div>
+                <button class="btn btn-secondary btn-sm" onclick="editEvent('4')">Editar</button>
+                <button class="btn btn-secondary btn-sm" style="color: #ff4d4d" onclick="deleteEvent('4')">Eliminar</button>
+            </div>
+        </div><div style="padding: 1rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <strong>Maratón de Río de Janeiro</strong><br>
+                <small>2026-06-14 | Brasil | Carreras de calle - 42k</small>
+            </div>
+            <div>
+                <button class="btn btn-secondary btn-sm" onclick="editEvent('5')">Editar</button>
+                <button class="btn btn-secondary btn-sm" style="color: #ff4d4d" onclick="deleteEvent('5')">Eliminar</button>
+            </div>
+        </div><div style="padding: 1rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <strong>Ironman Brasil</strong><br>
+                <small>2026-05-31 | Brasil | Triatlón</small>
+            </div>
+            <div>
+                <button class="btn btn-secondary btn-sm" onclick="editEvent('6')">Editar</button>
+                <button class="btn btn-secondary btn-sm" style="color: #ff4d4d" onclick="deleteEvent('6')">Eliminar</button>
+            </div>
+        </div><div style="padding: 1rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <strong>Patagonia Run</strong><br>
+                <small>2026-04-09 | Argentina | Trail running</small>
+            </div>
+            <div>
+                <button class="btn btn-secondary btn-sm" onclick="editEvent('7')">Editar</button>
+                <button class="btn btn-secondary btn-sm" style="color: #ff4d4d" onclick="deleteEvent('7')">Eliminar</button>
+            </div>
+        </div><div style="padding: 1rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <strong>Maratón de San Silvestre</strong><br>
+                <small>2026-12-31 | Brasil | Carreras de calle - 15k</small>
+            </div>
+            <div>
+                <button class="btn btn-secondary btn-sm" onclick="editEvent('8')">Editar</button>
+                <button class="btn btn-secondary btn-sm" style="color: #ff4d4d" onclick="deleteEvent('8')">Eliminar</button>
+            </div>
+        </div><div style="padding: 1rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <strong>Boston Marathon</strong><br>
+                <small>2026-04-20 | USA | Carreras de calle - 42k</small>
+            </div>
+            <div>
+                <button class="btn btn-secondary btn-sm" onclick="editEvent('9')">Editar</button>
+                <button class="btn btn-secondary btn-sm" style="color: #ff4d4d" onclick="deleteEvent('9')">Eliminar</button>
+            </div>
+        </div><div style="padding: 1rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <strong>Berlin Marathon</strong><br>
+                <small>2026-09-27 | Alemania | Carreras de calle - 42k</small>
+            </div>
+            <div>
+                <button class="btn btn-secondary btn-sm" onclick="editEvent('10')">Editar</button>
+                <button class="btn btn-secondary btn-sm" style="color: #ff4d4d" onclick="deleteEvent('10')">Eliminar</button>
+            </div>
+        </div><div style="padding: 1rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <strong>Ironman 70.3 Uruguay</strong><br>
+                <small>2026-11-01 | Uruguay | Triatlón</small>
+            </div>
+            <div>
+                <button class="btn btn-secondary btn-sm" onclick="editEvent('11')">Editar</button>
+                <button class="btn btn-secondary btn-sm" style="color: #ff4d4d" onclick="deleteEvent('11')">Eliminar</button>
+            </div>
+        </div><div style="padding: 1rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <strong>New York City Marathon</strong><br>
+                <small>2026-11-01 | USA | Carreras de calle - 42k</small>
+            </div>
+            <div>
+                <button class="btn btn-secondary btn-sm" onclick="editEvent('12')">Editar</button>
+                <button class="btn btn-secondary btn-sm" style="color: #ff4d4d" onclick="deleteEvent('12')">Eliminar</button>
+            </div>
+        </div><div style="padding: 1rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <strong>Aguas Abiertas - FUN</strong><br>
+                <small>2026-01-24 | Uruguay | Natación</small>
+            </div>
+            <div>
+                <button class="btn btn-secondary btn-sm" onclick="editEvent('13')">Editar</button>
+                <button class="btn btn-secondary btn-sm" style="color: #ff4d4d" onclick="deleteEvent('13')">Eliminar</button>
+            </div>
+        </div><div style="padding: 1rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <strong>Pittamiglio Nocturno</strong><br>
+                <small>2026-01-24 | Uruguay | Carreras de calle - 10k</small>
+            </div>
+            <div>
+                <button class="btn btn-secondary btn-sm" onclick="editEvent('14')">Editar</button>
+                <button class="btn btn-secondary btn-sm" style="color: #ff4d4d" onclick="deleteEvent('14')">Eliminar</button>
+            </div>
+        </div><div style="padding: 1rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <strong>Night Trail Cufré</strong><br>
+                <small>2026-01-31 | Uruguay | Trail running</small>
+            </div>
+            <div>
+                <button class="btn btn-secondary btn-sm" onclick="editEvent('15')">Editar</button>
+                <button class="btn btn-secondary btn-sm" style="color: #ff4d4d" onclick="deleteEvent('15')">Eliminar</button>
+            </div>
+        </div><div style="padding: 1rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <strong>Gravel del Fuego</strong><br>
+                <small>2026-03-08 | Argentina | Gravel</small>
+            </div>
+            <div>
+                <button class="btn btn-secondary btn-sm" onclick="editEvent('16')">Editar</button>
+                <button class="btn btn-secondary btn-sm" style="color: #ff4d4d" onclick="deleteEvent('16')">Eliminar</button>
+            </div>
+        </div><div style="padding: 1rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <strong>Gravel Series - Buenos Aires</strong><br>
+                <small>2026-05-24 | Argentina | Gravel</small>
+            </div>
+            <div>
+                <button class="btn btn-secondary btn-sm" onclick="editEvent('17')">Editar</button>
+                <button class="btn btn-secondary btn-sm" style="color: #ff4d4d" onclick="deleteEvent('17')">Eliminar</button>
+            </div>
+        </div><div style="padding: 1rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <strong>Gran Fondo Trek Punta del Este</strong><br>
+                <small>2026-02-08 | Uruguay | Ciclismo de ruta</small>
+            </div>
+            <div>
+                <button class="btn btn-secondary btn-sm" onclick="editEvent('18')">Editar</button>
+                <button class="btn btn-secondary btn-sm" style="color: #ff4d4d" onclick="deleteEvent('18')">Eliminar</button>
+            </div>
+        </div><div style="padding: 1rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <strong>Reto al Mataojo</strong><br>
+                <small>2026-01-31 | Uruguay | Trail running</small>
+            </div>
+            <div>
+                <button class="btn btn-secondary btn-sm" onclick="editEvent('19')">Editar</button>
+                <button class="btn btn-secondary btn-sm" style="color: #ff4d4d" onclick="deleteEvent('19')">Eliminar</button>
+            </div>
+        </div><div style="padding: 1rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <strong>Desafío al Amanecer</strong><br>
+                <small>2026-02-01 | Uruguay | Trail running</small>
+            </div>
+            <div>
+                <button class="btn btn-secondary btn-sm" onclick="editEvent('20')">Editar</button>
+                <button class="btn btn-secondary btn-sm" style="color: #ff4d4d" onclick="deleteEvent('20')">Eliminar</button>
+            </div>
+        </div><div style="padding: 1rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <strong>Tria del Río de la Plata</strong><br>
+                <small>2026-02-01 | Uruguay | Triatlón</small>
+            </div>
+            <div>
+                <button class="btn btn-secondary btn-sm" onclick="editEvent('21')">Editar</button>
+                <button class="btn btn-secondary btn-sm" style="color: #ff4d4d" onclick="deleteEvent('21')">Eliminar</button>
+            </div>
+        </div><div style="padding: 1rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <strong>Trail Paso De Los Mellizos</strong><br>
+                <small>2026-02-21 | Uruguay | Trail running</small>
+            </div>
+            <div>
+                <button class="btn btn-secondary btn-sm" onclick="editEvent('22')">Editar</button>
+                <button class="btn btn-secondary btn-sm" style="color: #ff4d4d" onclick="deleteEvent('22')">Eliminar</button>
+            </div>
+        </div><div style="padding: 1rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <strong>Desafío 2 Arroyos</strong><br>
+                <small>2026-02-22 | Uruguay | Carreras de calle - 10k</small>
+            </div>
+            <div>
+                <button class="btn btn-secondary btn-sm" onclick="editEvent('23')">Editar</button>
+                <button class="btn btn-secondary btn-sm" style="color: #ff4d4d" onclick="deleteEvent('23')">Eliminar</button>
+            </div>
+        </div><div style="padding: 1rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <strong>Cruce de la Bahía</strong><br>
+                <small>2026-02-22 | Uruguay | Natación</small>
+            </div>
+            <div>
+                <button class="btn btn-secondary btn-sm" onclick="editEvent('24')">Editar</button>
+                <button class="btn btn-secondary btn-sm" style="color: #ff4d4d" onclick="deleteEvent('24')">Eliminar</button>
+            </div>
+        </div><div style="padding: 1rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <strong>Desafío Rosario MTB</strong><br>
+                <small>2026-03-01 | Uruguay | MTB</small>
+            </div>
+            <div>
+                <button class="btn btn-secondary btn-sm" onclick="editEvent('25')">Editar</button>
+                <button class="btn btn-secondary btn-sm" style="color: #ff4d4d" onclick="deleteEvent('25')">Eliminar</button>
+            </div>
+        </div><div style="padding: 1rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <strong>1ra Etapa las 8 de Soriano</strong><br>
+                <small>2026-01-24 | Uruguay | Carreras de calle - 10k</small>
+            </div>
+            <div>
+                <button class="btn btn-secondary btn-sm" onclick="editEvent('mock-1769021070832')">Editar</button>
+                <button class="btn btn-secondary btn-sm" style="color: #ff4d4d" onclick="deleteEvent('mock-1769021070832')">Eliminar</button>
+            </div>
+        </div><div style="padding: 1rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <strong>10º Edición Villa Ansina</strong><br>
+                <small>2026-02-08 | Uruguay | MTB</small>
+            </div>
+            <div>
+                <button class="btn btn-secondary btn-sm" onclick="editEvent('mock-1769021070833')">Editar</button>
+                <button class="btn btn-secondary btn-sm" style="color: #ff4d4d" onclick="deleteEvent('mock-1769021070833')">Eliminar</button>
+            </div>
+        </div><div style="padding: 1rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <strong>La Floresta 4k y 7k</strong><br>
+                <small>2026-01-24 | Uruguay | Carreras de calle - 7k</small>
+            </div>
+            <div>
+                <button class="btn btn-secondary btn-sm" onclick="editEvent('mock-1769021070834')">Editar</button>
+                <button class="btn btn-secondary btn-sm" style="color: #ff4d4d" onclick="deleteEvent('mock-1769021070834')">Eliminar</button>
+            </div>
+        </div><div style="padding: 1rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <strong>Travesía Interplaya</strong><br>
+                <small>2026-01-31 | Uruguay | Carreras de calle - 10k</small>
+            </div>
+            <div>
+                <button class="btn btn-secondary btn-sm" onclick="editEvent('mock-1769021070835')">Editar</button>
+                <button class="btn btn-secondary btn-sm" style="color: #ff4d4d" onclick="deleteEvent('mock-1769021070835')">Eliminar</button>
+            </div>
+        </div><div style="padding: 1rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <strong>Punta Night Race</strong><br>
+                <small>2026-01-24 | Uruguay | Trail running</small>
+            </div>
+            <div>
+                <button class="btn btn-secondary btn-sm" onclick="editEvent('mock-1769021070836')">Editar</button>
+                <button class="btn btn-secondary btn-sm" style="color: #ff4d4d" onclick="deleteEvent('mock-1769021070836')">Eliminar</button>
+            </div>
+        </div><div style="padding: 1rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <strong>Prandissimo Gravel Race</strong><br>
+                <small>2026-02-15 | Uruguay | Gravel</small>
+            </div>
+            <div>
+                <button class="btn btn-secondary btn-sm" onclick="editEvent('mock-1769021070837')">Editar</button>
+                <button class="btn btn-secondary btn-sm" style="color: #ff4d4d" onclick="deleteEvent('mock-1769021070837')">Eliminar</button>
+            </div>
+        </div><div style="padding: 1rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <strong>London Marathon</strong><br>
+                <small>2026-04-26 | Reino Unido | Carreras de calle - 42k</small>
+            </div>
+            <div>
+                <button class="btn btn-secondary btn-sm" onclick="editEvent('mock-1769021070838')">Editar</button>
+                <button class="btn btn-secondary btn-sm" style="color: #ff4d4d" onclick="deleteEvent('mock-1769021070838')">Eliminar</button>
+            </div>
+        </div><div style="padding: 1rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <strong>Tour de France 2026</strong><br>
+                <small>2026-07-04 | Francia | Ciclismo de ruta</small>
+            </div>
+            <div>
+                <button class="btn btn-secondary btn-sm" onclick="editEvent('mock-1769022062701')">Editar</button>
+                <button class="btn btn-secondary btn-sm" style="color: #ff4d4d" onclick="deleteEvent('mock-1769022062701')">Eliminar</button>
+            </div>
+        </div><div style="padding: 1rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <strong>Competencia RedTickets Deportes</strong><br>
+                <small>2026-05-10 | Uruguay | Carreras de calle</small>
+            </div>
+            <div>
+                <button class="btn btn-secondary btn-sm" onclick="editEvent('disc-s1-1')">Editar</button>
+                <button class="btn btn-secondary btn-sm" style="color: #ff4d4d" onclick="deleteEvent('disc-s1-1')">Eliminar</button>
+            </div>
+        </div><div style="padding: 1rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <strong>Gran Fondo RedTickets Deportes</strong><br>
+                <small>2026-06-14 | Uruguay | Ciclismo</small>
+            </div>
+            <div>
+                <button class="btn btn-secondary btn-sm" onclick="editEvent('disc-s1-2')">Editar</button>
+                <button class="btn btn-secondary btn-sm" style="color: #ff4d4d" onclick="deleteEvent('disc-s1-2')">Eliminar</button>
+            </div>
+        </div><div style="padding: 1rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <strong>Competencia Suca Sports</strong><br>
+                <small>2026-05-10 | Uruguay | Carreras de calle</small>
+            </div>
+            <div>
+                <button class="btn btn-secondary btn-sm" onclick="editEvent('disc-s2-1')">Editar</button>
+                <button class="btn btn-secondary btn-sm" style="color: #ff4d4d" onclick="deleteEvent('disc-s2-1')">Eliminar</button>
+            </div>
+        </div><div style="padding: 1rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <strong>Gran Fondo Suca Sports</strong><br>
+                <small>2026-06-14 | Uruguay | Ciclismo</small>
+            </div>
+            <div>
+                <button class="btn btn-secondary btn-sm" onclick="editEvent('disc-s2-2')">Editar</button>
+                <button class="btn btn-secondary btn-sm" style="color: #ff4d4d" onclick="deleteEvent('disc-s2-2')">Eliminar</button>
+            </div>
+        </div><div style="padding: 1rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <strong>Competencia ProDeporte</strong><br>
+                <small>2026-05-10 | Uruguay | Carreras de calle</small>
+            </div>
+            <div>
+                <button class="btn btn-secondary btn-sm" onclick="editEvent('disc-s1769092995479-1')">Editar</button>
+                <button class="btn btn-secondary btn-sm" style="color: #ff4d4d" onclick="deleteEvent('disc-s1769092995479-1')">Eliminar</button>
+            </div>
+        </div><div style="padding: 1rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <strong>Gran Fondo ProDeporte</strong><br>
+                <small>2026-06-14 | Uruguay | Ciclismo</small>
+            </div>
+            <div>
+                <button class="btn btn-secondary btn-sm" onclick="editEvent('disc-s1769092995479-2')">Editar</button>
+                <button class="btn btn-secondary btn-sm" style="color: #ff4d4d" onclick="deleteEvent('disc-s1769092995479-2')">Eliminar</button>
+            </div>
+        </div><div style="padding: 1rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <strong>Competencia EnCarreraUY</strong><br>
+                <small>2026-05-10 | Uruguay | Carreras de calle</small>
+            </div>
+            <div>
+                <button class="btn btn-secondary btn-sm" onclick="editEvent('disc-s1769093345479-1')">Editar</button>
+                <button class="btn btn-secondary btn-sm" style="color: #ff4d4d" onclick="deleteEvent('disc-s1769093345479-1')">Eliminar</button>
+            </div>
+        </div><div style="padding: 1rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <strong>Gran Fondo EnCarreraUY</strong><br>
+                <small>2026-06-14 | Uruguay | Ciclismo</small>
+            </div>
+            <div>
+                <button class="btn btn-secondary btn-sm" onclick="editEvent('disc-s1769093345479-2')">Editar</button>
+                <button class="btn btn-secondary btn-sm" style="color: #ff4d4d" onclick="deleteEvent('disc-s1769093345479-2')">Eliminar</button>
+            </div>
+        </div><div style="padding: 1rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <strong>Competencia Kronos</strong><br>
+                <small>2026-05-10 | Uruguay | Carreras de calle</small>
+            </div>
+            <div>
+                <button class="btn btn-secondary btn-sm" onclick="editEvent('disc-s1769093379915-1')">Editar</button>
+                <button class="btn btn-secondary btn-sm" style="color: #ff4d4d" onclick="deleteEvent('disc-s1769093379915-1')">Eliminar</button>
+            </div>
+        </div><div style="padding: 1rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <strong>Gran Fondo Kronos</strong><br>
+                <small>2026-06-14 | Uruguay | Ciclismo</small>
+            </div>
+            <div>
+                <button class="btn btn-secondary btn-sm" onclick="editEvent('disc-s1769093379915-2')">Editar</button>
+                <button class="btn btn-secondary btn-sm" style="color: #ff4d4d" onclick="deleteEvent('disc-s1769093379915-2')">Eliminar</button>
+            </div>
+        </div><div style="padding: 1rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <strong>Competencia CronoMTB</strong><br>
+                <small>2026-05-10 | Uruguay | Carreras de calle</small>
+            </div>
+            <div>
+                <button class="btn btn-secondary btn-sm" onclick="editEvent('disc-s1769093424477-1')">Editar</button>
+                <button class="btn btn-secondary btn-sm" style="color: #ff4d4d" onclick="deleteEvent('disc-s1769093424477-1')">Eliminar</button>
+            </div>
+        </div><div style="padding: 1rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <strong>Gran Fondo CronoMTB</strong><br>
+                <small>2026-06-14 | Uruguay | Ciclismo</small>
+            </div>
+            <div>
+                <button class="btn btn-secondary btn-sm" onclick="editEvent('disc-s1769093424477-2')">Editar</button>
+                <button class="btn btn-secondary btn-sm" style="color: #ff4d4d" onclick="deleteEvent('disc-s1769093424477-2')">Eliminar</button>
+            </div>
+        </div><div style="padding: 1rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <strong>Competencia DondeCorrerAR</strong><br>
+                <small>2026-05-10 | Uruguay | Carreras de calle</small>
+            </div>
+            <div>
+                <button class="btn btn-secondary btn-sm" onclick="editEvent('disc-s1769094283556-1')">Editar</button>
+                <button class="btn btn-secondary btn-sm" style="color: #ff4d4d" onclick="deleteEvent('disc-s1769094283556-1')">Eliminar</button>
+            </div>
+        </div><div style="padding: 1rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <strong>Gran Fondo DondeCorrerAR</strong><br>
+                <small>2026-06-14 | Uruguay | Ciclismo</small>
+            </div>
+            <div>
+                <button class="btn btn-secondary btn-sm" onclick="editEvent('disc-s1769094283556-2')">Editar</button>
+                <button class="btn btn-secondary btn-sm" style="color: #ff4d4d" onclick="deleteEvent('disc-s1769094283556-2')">Eliminar</button>
+            </div>
+        </div><div style="padding: 1rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <strong>Evento de Finishers BR</strong><br>
+                <small>2026-06-20 | Uruguay | Carreras de calle</small>
+            </div>
+            <div>
+                <button class="btn btn-secondary btn-sm" onclick="editEvent('disc-s1769094693669-1')">Editar</button>
+                <button class="btn btn-secondary btn-sm" style="color: #ff4d4d" onclick="deleteEvent('disc-s1769094693669-1')">Eliminar</button>
+            </div>
+        </div><div style="padding: 1rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <strong>Circuito MTB Finishers BR</strong><br>
+                <small>2026-07-12 | Uruguay | MTB</small>
+            </div>
+            <div>
+                <button class="btn btn-secondary btn-sm" onclick="editEvent('disc-s1769094693669-2')">Editar</button>
+                <button class="btn btn-secondary btn-sm" style="color: #ff4d4d" onclick="deleteEvent('disc-s1769094693669-2')">Eliminar</button>
+            </div>
+        </div><div style="padding: 1rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <strong>Evento de Ahotu BR</strong><br>
+                <small>2026-06-20 | Uruguay | Carreras de calle</small>
+            </div>
+            <div>
+                <button class="btn btn-secondary btn-sm" onclick="editEvent('disc-s1769094769241-1')">Editar</button>
+                <button class="btn btn-secondary btn-sm" style="color: #ff4d4d" onclick="deleteEvent('disc-s1769094769241-1')">Eliminar</button>
+            </div>
+        </div><div style="padding: 1rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <strong>Circuito MTB Ahotu BR</strong><br>
+                <small>2026-07-12 | Uruguay | MTB</small>
+            </div>
+            <div>
+                <button class="btn btn-secondary btn-sm" onclick="editEvent('disc-s1769094769241-2')">Editar</button>
+                <button class="btn btn-secondary btn-sm" style="color: #ff4d4d" onclick="deleteEvent('disc-s1769094769241-2')">Eliminar</button>
+            </div>
+        </div><div style="padding: 1rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <strong>Evento de TicketSports</strong><br>
+                <small>2026-06-20 | Uruguay | Carreras de calle</small>
+            </div>
+            <div>
+                <button class="btn btn-secondary btn-sm" onclick="editEvent('disc-s1769094927393-1')">Editar</button>
+                <button class="btn btn-secondary btn-sm" style="color: #ff4d4d" onclick="deleteEvent('disc-s1769094927393-1')">Eliminar</button>
+            </div>
+        </div><div style="padding: 1rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <strong>Circuito MTB TicketSports</strong><br>
+                <small>2026-07-12 | Uruguay | MTB</small>
+            </div>
+            <div>
+                <button class="btn btn-secondary btn-sm" onclick="editEvent('disc-s1769094927393-2')">Editar</button>
+                <button class="btn btn-secondary btn-sm" style="color: #ff4d4d" onclick="deleteEvent('disc-s1769094927393-2')">Eliminar</button>
+            </div>
+        </div><div style="padding: 1rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <strong>Evento de MTB Calendario</strong><br>
+                <small>2026-06-20 | Uruguay | Carreras de calle</small>
+            </div>
+            <div>
+                <button class="btn btn-secondary btn-sm" onclick="editEvent('disc-s1769094947881-1')">Editar</button>
+                <button class="btn btn-secondary btn-sm" style="color: #ff4d4d" onclick="deleteEvent('disc-s1769094947881-1')">Eliminar</button>
+            </div>
+        </div><div style="padding: 1rem; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <strong>Circuito MTB MTB Calendario</strong><br>
+                <small>2026-07-12 | Uruguay | MTB</small>
+            </div>
+            <div>
+                <button class="btn btn-secondary btn-sm" onclick="editEvent('disc-s1769094947881-2')">Editar</button>
+                <button class="btn btn-secondary btn-sm" style="color: #ff4d4d" onclick="deleteEvent('disc-s1769094947881-2')">Eliminar</button>
+            </div>
+        </div></div>
+            </div>
+
+            <div id="tab-users" class="tab-content">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; gap: 1rem;">
+                    <h3>Usuarios Registrados</h3>
+                    <div style="display: flex; gap: 0.5rem; align-items: center;">
+                        <select id="export-format" style="width: auto; padding: 0.5rem 2rem 0.5rem 1rem;">
+                            <option value="csv">Formato CSV</option>
+                            <option value="xlsx">Formato Excel (XML)</option>
+                        </select>
+                        <button class="btn btn-secondary" id="btn-export-users">📥 Exportar</button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Email</th>
+                                <th>País</th>
+                                <th>Teléfono</th>
+                                <th>Fecha Nac.</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-user-list"><tr>
+            <td>Santiago Conde</td>
+            <td>elsantyconde@gmail.com</td>
+            <td>Uruguay</td>
+            <td>099773693</td>
+            <td>1981-02-23</td>
+        </tr></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="tab-database" class="tab-content">
+                <div class="glass" style="padding: 2rem; text-align: center; border-color: var(--primary-color);">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">🗄️</div>
+                    <h3 style="margin-bottom: 1rem;">Copia de Seguridad Completa</h3>
+                    <p style="margin-bottom: 2rem; color: #adb5bd;">Exporta todos los datos de la aplicación (Eventos y
+                        Usuarios) en formato JSON para respaldo o migración.</p>
+                    <button class="btn btn-primary" id="btn-export-db" style="padding: 1rem 2rem;">📥 DESCARGAR BASE DE
+                        DATOS (.JSON)</button>
+                </div>
+            </div>
+
+            <div id="tab-sources" class="tab-content">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                    <h3>Fuentes de Actualización</h3>
+                    <button class="btn btn-primary" id="btn-add-source">+ AÑADIR FUENTE</button>
+                </div>
+                <div class="table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>URL</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-source-list"><tr>
+            <td>RedTickets Deportes</td>
+            <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                <a href="https://redtickets.uy/https://redtickets.uy/categoria/2/Deportes" target="_blank" style="color: var(--primary-color); font-size: 0.8rem;">https://redtickets.uy/https://redtickets.uy/categoria/2/Deportes</a>
+            </td>
+            <td>
+                <div style="display: flex; gap: 0.5rem;">
+                    <button class="btn btn-secondary btn-sm" onclick="editSource('s1')">Editar</button>
+                    <button class="btn btn-secondary btn-sm" style="color: #ff4d4d" onclick="deleteSource('s1')">Eliminar</button>
+                </div>
+            </td>
+        </tr><tr>
+            <td>Suca Sports</td>
+            <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                <a href="https://tiendasucasports.com/" target="_blank" style="color: var(--primary-color); font-size: 0.8rem;">https://tiendasucasports.com/</a>
+            </td>
+            <td>
+                <div style="display: flex; gap: 0.5rem;">
+                    <button class="btn btn-secondary btn-sm" onclick="editSource('s2')">Editar</button>
+                    <button class="btn btn-secondary btn-sm" style="color: #ff4d4d" onclick="deleteSource('s2')">Eliminar</button>
+                </div>
+            </td>
+        </tr><tr>
+            <td>ProDeporte</td>
+            <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                <a href="https://prodeporte.com.uy/carreras/" target="_blank" style="color: var(--primary-color); font-size: 0.8rem;">https://prodeporte.com.uy/carreras/</a>
+            </td>
+            <td>
+                <div style="display: flex; gap: 0.5rem;">
+                    <button class="btn btn-secondary btn-sm" onclick="editSource('s1769092995479')">Editar</button>
+                    <button class="btn btn-secondary btn-sm" style="color: #ff4d4d" onclick="deleteSource('s1769092995479')">Eliminar</button>
+                </div>
+            </td>
+        </tr><tr>
+            <td>EnCarreraUY</td>
+            <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                <a href="https://encarrera.uy/" target="_blank" style="color: var(--primary-color); font-size: 0.8rem;">https://encarrera.uy/</a>
+            </td>
+            <td>
+                <div style="display: flex; gap: 0.5rem;">
+                    <button class="btn btn-secondary btn-sm" onclick="editSource('s1769093345479')">Editar</button>
+                    <button class="btn btn-secondary btn-sm" style="color: #ff4d4d" onclick="deleteSource('s1769093345479')">Eliminar</button>
+                </div>
+            </td>
+        </tr><tr>
+            <td>Kronos</td>
+            <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                <a href="https://www.kronos.com.uy/?Q=calendario" target="_blank" style="color: var(--primary-color); font-size: 0.8rem;">https://www.kronos.com.uy/?Q=calendario</a>
+            </td>
+            <td>
+                <div style="display: flex; gap: 0.5rem;">
+                    <button class="btn btn-secondary btn-sm" onclick="editSource('s1769093379915')">Editar</button>
+                    <button class="btn btn-secondary btn-sm" style="color: #ff4d4d" onclick="deleteSource('s1769093379915')">Eliminar</button>
+                </div>
+            </td>
+        </tr><tr>
+            <td>CronoMTB</td>
+            <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                <a href="https://cronomtb.uy/" target="_blank" style="color: var(--primary-color); font-size: 0.8rem;">https://cronomtb.uy/</a>
+            </td>
+            <td>
+                <div style="display: flex; gap: 0.5rem;">
+                    <button class="btn btn-secondary btn-sm" onclick="editSource('s1769093424477')">Editar</button>
+                    <button class="btn btn-secondary btn-sm" style="color: #ff4d4d" onclick="deleteSource('s1769093424477')">Eliminar</button>
+                </div>
+            </td>
+        </tr><tr>
+            <td>DondeCorrerAR</td>
+            <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                <a href="https://ar.dondecorrer.com/?gad_source=1&amp;gad_campaignid=22549709488&amp;gbraid=0AAAAA_k0oxyJ2ynzUSM_2JmtZ_s6-MsDh&amp;gclid=CjwKCAiAssfLBhBDEiwAcLpwft5g_Cc6ojBblrmWrAk9HMcTJnPnd6NeWvYdNDT1ZL7YXKatyRyQLRoCK04QAvD_BwE" target="_blank" style="color: var(--primary-color); font-size: 0.8rem;">https://ar.dondecorrer.com/?gad_source=1&amp;gad_campaignid=22549709488&amp;gbraid=0AAAAA_k0oxyJ2ynzUSM_2JmtZ_s6-MsDh&amp;gclid=CjwKCAiAssfLBhBDEiwAcLpwft5g_Cc6ojBblrmWrAk9HMcTJnPnd6NeWvYdNDT1ZL7YXKatyRyQLRoCK04QAvD_BwE</a>
+            </td>
+            <td>
+                <div style="display: flex; gap: 0.5rem;">
+                    <button class="btn btn-secondary btn-sm" onclick="editSource('s1769094283556')">Editar</button>
+                    <button class="btn btn-secondary btn-sm" style="color: #ff4d4d" onclick="deleteSource('s1769094283556')">Eliminar</button>
+                </div>
+            </td>
+        </tr><tr>
+            <td>Finishers BR</td>
+            <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                <a href="https://www.finishers.com/es/d/america-del-sur/brasil" target="_blank" style="color: var(--primary-color); font-size: 0.8rem;">https://www.finishers.com/es/d/america-del-sur/brasil</a>
+            </td>
+            <td>
+                <div style="display: flex; gap: 0.5rem;">
+                    <button class="btn btn-secondary btn-sm" onclick="editSource('s1769094693669')">Editar</button>
+                    <button class="btn btn-secondary btn-sm" style="color: #ff4d4d" onclick="deleteSource('s1769094693669')">Eliminar</button>
+                </div>
+            </td>
+        </tr><tr>
+            <td>Ahotu BR</td>
+            <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                <a href="https://www.ahotu.com/es/calendario/brasil?sports=bicicleta-y-carrera,running,ciclismo,dog-run,ciclocross,ciclismo-de-montana,trail-running,bicicleta-de-gravel,duatlon,triatlon" target="_blank" style="color: var(--primary-color); font-size: 0.8rem;">https://www.ahotu.com/es/calendario/brasil?sports=bicicleta-y-carrera,running,ciclismo,dog-run,ciclocross,ciclismo-de-montana,trail-running,bicicleta-de-gravel,duatlon,triatlon</a>
+            </td>
+            <td>
+                <div style="display: flex; gap: 0.5rem;">
+                    <button class="btn btn-secondary btn-sm" onclick="editSource('s1769094769241')">Editar</button>
+                    <button class="btn btn-secondary btn-sm" style="color: #ff4d4d" onclick="deleteSource('s1769094769241')">Eliminar</button>
+                </div>
+            </td>
+        </tr><tr>
+            <td>TicketSports</td>
+            <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                <a href="https://www.ticketsports.com.uy/Calendario" target="_blank" style="color: var(--primary-color); font-size: 0.8rem;">https://www.ticketsports.com.uy/Calendario</a>
+            </td>
+            <td>
+                <div style="display: flex; gap: 0.5rem;">
+                    <button class="btn btn-secondary btn-sm" onclick="editSource('s1769094927393')">Editar</button>
+                    <button class="btn btn-secondary btn-sm" style="color: #ff4d4d" onclick="deleteSource('s1769094927393')">Eliminar</button>
+                </div>
+            </td>
+        </tr><tr>
+            <td>MTB Calendario</td>
+            <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                <a href="https://mtbcalendario.uy/proximas/" target="_blank" style="color: var(--primary-color); font-size: 0.8rem;">https://mtbcalendario.uy/proximas/</a>
+            </td>
+            <td>
+                <div style="display: flex; gap: 0.5rem;">
+                    <button class="btn btn-secondary btn-sm" onclick="editSource('s1769094947881')">Editar</button>
+                    <button class="btn btn-secondary btn-sm" style="color: #ff4d4d" onclick="deleteSource('s1769094947881')">Eliminar</button>
+                </div>
+            </td>
+        </tr></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="tab-apps" class="tab-content">
+                <div class="glass" style="padding: 2.5rem; border-color: var(--primary-color);">
+                    <h3 style="margin-bottom: 2rem; text-align: center;">Descarga de Ejecutables Móviles</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                        <div class="platform-option glass" style="padding: 2rem; text-align: center; background: rgba(61, 220, 132, 0.05);">
+                            <div style="font-size: 3rem; margin-bottom: 1rem;">🤖</div>
+                            <h4>Android (APK)</h4>
+                            <p style="font-size: 0.85rem; color: #adb5bd; margin: 1rem 0 1.5rem;">Descargar instalador
+                                directo para dispositivos Android.</p>
+                            <a href="#" class="btn btn-primary" id="btn-download-apk" style="display: inline-block;">📥
+                                Descargar APK</a>
+                        </div>
+                        <div class="platform-option glass" style="padding: 2rem; text-align: center; background: rgba(255, 255, 255, 0.05);">
+                            <div style="font-size: 3rem; margin-bottom: 1rem;">🍎</div>
+                            <h4>iOS (IPA)</h4>
+                            <p style="font-size: 0.85rem; color: #adb5bd; margin: 1rem 0 1.5rem;">Paquete de instalación
+                                para dispositivos Apple.</p>
+                            <a href="#" class="btn btn-secondary" id="btn-download-ipa" style="display: inline-block;">📥 Descargar IPA</a>
+                        </div>
+                    </div>
+                    <p style="margin-top: 2rem; text-align: center; color: #777; font-size: 0.8rem;">
+                        Nota: Estos ejecutables son de uso exclusivo para administración y pruebas. Los usuarios finales
+                        deben instalar la App mediante el método PWA.
+                    </p>
+                </div>
+            </div>
+
+            <div id="tab-host" class="tab-content active">
+                <div class="glass" style="padding: 2.5rem; border-color: var(--primary-color);">
+                    <div style="display: flex; justify-content: center; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                        <div style="font-size: 3rem;">🌐</div>
+                        <button id="btn-help-host" class="btn-help-circle" title="Ver Guía Paso a Paso">?</button>
+                    </div>
+                    <h3 style="margin-bottom: 1rem; text-align: center;">Preparar para Hosting (Web)</h3>
+                    <p style="margin-bottom: 2rem; color: #adb5bd; text-align: center;">Genera el paquete listo para
+                        subir a un servidor web (GitHub Pages, Netlify, Vercel o Hosting propio).</p>
+
+                    <div class="install-steps glass" style="margin-bottom: 2rem; padding: 1.5rem; background: rgba(0,0,0,0.2);">
+                        <ul style="padding-left: 1.2rem; font-size: 0.9rem; color: #ccc; line-height: 1.6;">
+                            <li>Incluye los archivos: <strong>index.html</strong>, <strong>styles.css</strong>,
+                                <strong>app.js</strong>.
+                            </li>
+                            <li>Configuración PWA: <strong>sw.js</strong> y <strong>manifest.json</strong>.</li>
+                            <li>No olvides incluir tu <strong>logo.png</strong> en la misma carpeta.</li>
+                        </ul>
+                    </div>
+
+                    <div style="text-align: center;">
+                        <button class="btn btn-primary" id="btn-download-project" style="padding: 1rem 2rem;" disabled="">🕒 Generando Zip...</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="event-form-modal">
+        <div class="modal-content glass">
+            <div class="modal-header">
+                <h2 id="form-title">Nuevo Evento</h2>
+                <span class="close-modal">×</span>
+            </div>
+            <form id="event-form">
+                <input type="hidden" id="event-id">
+                <div class="form-group">
+                    <label>Título del Evento</label>
+                    <input type="text" id="ev-title" required="">
+                </div>
+                <div class="form-group">
+                    <label>Tipo de Evento</label>
+                    <select id="ev-type" required="">
+                        <option value="Carreras de calle - 4k">Carreras de calle 4k</option>
+                        <option value="Carreras de calle - 5k">Carreras de calle 5k</option>
+                        <option value="Carreras de calle - 7k">Carreras de calle 7k</option>
+                        <option value="Carreras de calle - 10k">Carreras de calle 10k</option>
+                        <option value="Carreras de calle - 15k">Carreras de calle 15k</option>
+                        <option value="Carreras de calle - 21k">Carreras de calle 21k</option>
+                        <option value="Carreras de calle - 42k">Carreras de calle 42k</option>
+                        <option value="Trail running">Trail running</option>
+                        <option value="MTB">MTB</option>
+                        <option value="Ciclismo de ruta">Ciclismo de ruta</option>
+                        <option value="Duatlón">Duatlón</option>
+                        <option value="Triatlón">Triatlón</option>
+                        <option value="Pista">Torneos en pista</option>
+                        <option value="Gravel">Gravel</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Fecha</label>
+                    <input type="date" id="ev-date" required="">
+                </div>
+                <div class="form-group">
+                    <label>País</label>
+                    <input type="text" id="ev-country" required="" placeholder="Ej: Argentina, Uruguay...">
+                </div>
+                <div class="form-group">
+                    <label>Localidad / Ciudad</label>
+                    <input type="text" id="ev-location" required="">
+                </div>
+                <div class="form-group">
+                    <label>Organizador</label>
+                    <input type="text" id="ev-organizer">
+                </div>
+                <div class="form-group">
+                    <label>Flyer oficial (URL imagen)</label>
+                    <input type="url" id="ev-flyer" placeholder="https://...">
+                </div>
+                <div class="form-group">
+                    <label>Enlace Inscripción</label>
+                    <input type="url" id="ev-registration" placeholder="https://...">
+                </div>
+                <div class="form-group">
+                    <label>Mas Información (Web/Social)</label>
+                    <input type="url" id="ev-info" placeholder="https://...">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">GUARDAR EVENTO</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="mobile-app-modal">
+        <div class="modal-content glass" style="max-width: 500px; text-align: center;">
+            <div class="modal-header" style="flex-direction: column; gap: 1rem;">
+                <div class="logo-wrapper" style="width: 120px; margin: 0 auto;">
+                    <img src="logo.png" alt="RRtv Logo" style="width: 100%; filter: drop-shadow(0 0 10px var(--primary-color));">
+                </div>
+                <h2 style="font-size: 1.5rem;">Instalar la App RRtv Calendario de eventos</h2>
+                <span class="close-modal" style="position: absolute; top: 1.5rem; right: 1.5rem;">×</span>
+            </div>
+
+            <div class="mobile-instructions">
+                <div class="platform-option">
+                    <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 1.5rem;">
+                        <div class="platform-icon android">
+                            <svg viewBox="0 0 24 24" fill="#3DDC84" width="32" height="32">
+                                <path d="M17.523 15.3414C17.0601 15.3414 16.6901 14.9714 16.6901 14.5085C16.6901 14.0457 17.0601 13.6757 17.523 13.6757C17.9859 13.6757 18.3559 14.0457 18.3559 14.5085C18.3559 14.9714 17.9859 15.3414 17.523 15.3414ZM6.47702 15.3414C6.01416 15.3414 5.64416 14.9714 5.64416 14.5085C5.64416 14.0457 6.01416 13.6757 6.47702 13.6757C6.93988 13.6757 7.30988 14.0457 7.30988 14.5085C7.30988 14.9714 6.93988 15.3414 6.47702 15.3414ZM17.9255 10.3792L19.799 7.13501C19.9254 6.91501 19.8511 6.63416 19.6311 6.50702C19.4125 6.37988 19.1292 6.45524 19.0028 6.67484L17.1065 9.95932C15.6841 9.31016 13.9141 8.94145 12 8.94145C10.0859 8.94145 8.31592 9.31016 6.89352 9.95932L4.99722 6.67484C4.87082 6.45524 4.58752 6.37988 4.36892 6.50702C4.14892 6.63416 4.07462 6.91501 4.20102 7.13501L6.07452 10.3792C3.12042 11.967 1.13042 14.9863 0.817017 18.5263H23.183C22.8696 14.9863 20.8796 11.967 17.9255 10.3792Z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 style="font-size: 1.1rem; margin-bottom: 2px;">Android</h3>
+                            <p style="font-size: 0.8rem; color: #999;">Chrome / Internet Explorer</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="platform-option">
+                    <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 1.5rem;">
+                        <div class="platform-icon apple">
+                            <svg viewBox="0 0 24 24" fill="#ffffff" width="32" height="32">
+                                <path d="M17.05 20.28c-.98.95-2.05 1.72-3.11 1.72-1.01 0-1.45-.67-2.61-.67-1.18 0-1.65.67-2.61.67-1.06 0-2.23-.88-3.32-1.88-2.52-2.32-3.55-6.83-1.83-9.45.86-1.31 2.22-2.11 3.49-2.11.93 0 1.63.53 2.37.53.73 0 1.34-.53 2.51-.53.75 0 1.52.23 2.2.65-2.43 1.1-2.92 4.19-.51 5.37-1.01 2.1-1.92 4.18-3.58 5.72zM12.03 7.25c-.15-2.23 1.66-4.07 3.61-4.25.26 2.33-1.89 4.34-3.61 4.25z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 style="font-size: 1.1rem; margin-bottom: 2px;">Apple iOS</h3>
+                            <p style="font-size: 0.8rem; color: #999;">Safari Browser</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="install-steps glass" style="padding: 1.5rem; background: rgba(0,0,0,0.3);">
+                    <ol style="padding-left: 1.2rem; font-size: 0.9rem; color: #ccc;">
+                        <li style="margin-bottom: 1rem;">Abre esta página en el navegador de tu móvil.</li>
+                        <li style="margin-bottom: 1rem;">Toca el botón <strong>"Compartir"</strong> (iOS) o el menú de
+                            <strong>tres puntos</strong> (Android).
+                        </li>
+                        <li style="margin-bottom: 1rem;">Selecciona <strong>"Añadir a la pantalla de inicio"</strong>.
+                        </li>
+                        <li>¡Listo! La app se mantendrá siempre sincronizada con la web.</li>
+                    </ol>
+                </div>
+
+                <p style="margin-top: 2rem; font-size: 0.8rem; text-align: center; color: var(--primary-color);">
+                    ✨ La aplicación se actualiza automáticamente con cada cambio.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="status-modal" style="display: none;">
+        <div class="modal-content glass" style="max-width: 400px; text-align: center;">
+            <div class="logo-wrapper" style="width: 120px; margin: 0 auto 1.5rem;">
+                <img src="logo.png" alt="RRtv" style="width: 100%;">
+            </div>
+            <h3 id="status-title" style="margin-bottom: 2rem; color: var(--primary-color);">RRtv está actualizando
+                información</h3>
+
+            <div class="timeline-container">
+                <div class="timeline-track">
+                    <div id="timeline-progress" class="timeline-progress" style="width: 100%;"></div>
+                </div>
+                <div id="timeline-steps" class="timeline-steps"><div class="step completed"><div class="step-dot"></div><span>Sincronizando con RedTickets Deportes...</span></div><div class="step completed"><div class="step-dot"></div><span>Sincronizando con Suca Sports...</span></div><div class="step completed"><div class="step-dot"></div><span>Sincronizando con ProDeporte...</span></div><div class="step completed"><div class="step-dot"></div><span>Sincronizando con EnCarreraUY...</span></div><div class="step completed"><div class="step-dot"></div><span>Sincronizando con Kronos...</span></div><div class="step completed"><div class="step-dot"></div><span>Sincronizando con CronoMTB...</span></div><div class="step completed"><div class="step-dot"></div><span>Sincronizando con DondeCorrerAR...</span></div><div class="step completed"><div class="step-dot"></div><span>Sincronizando con Finishers BR...</span></div><div class="step completed"><div class="step-dot"></div><span>Sincronizando con Ahotu BR...</span></div><div class="step completed"><div class="step-dot"></div><span>Sincronizando con TicketSports...</span></div><div class="step completed"><div class="step-dot"></div><span>Sincronizando con MTB Calendario...</span></div><div class="step completed"><div class="step-dot"></div><span>Actualizando base de datos RRtv...</span></div><div class="step completed"><div class="step-dot"></div><span>Sincronización global finalizada.</span></div></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="source-form-modal">
+        <div class="modal-content glass" style="max-width: 500px;">
+            <div class="modal-header">
+                <h2 id="source-form-title">Nueva Fuente</h2>
+                <span class="close-modal">×</span>
+            </div>
+            <form id="source-form">
+                <input type="hidden" id="source-id">
+                <div class="form-group">
+                    <label>Nombre de la Fuente (ej: RedTickets)</label>
+                    <input type="text" id="src-name" required="">
+                </div>
+                <div class="form-group">
+                    <label>URL de la Fuente</label>
+                    <input type="url" id="src-url" required="" placeholder="https://...">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1.5rem;">GUARDAR
+                    FUENTE</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="hosting-guide-modal">
+        <div class="modal-content glass" style="max-width: 600px;">
+            <div class="modal-header">
+                <h2>Guía de Despliegue Web</h2>
+                <span class="close-modal" id="close-hosting-guide">×</span>
+            </div>
+            <div class="modal-body" style="padding: 1.5rem; max-height: 70vh; overflow-y: auto;">
+                <div class="guide-step">
+                    <h4 style="color: var(--primary-color); margin-bottom: 0.5rem;">Paso 1: Descargar archivos</h4>
+                    <p style="font-size: 0.9rem; margin-bottom: 1rem;">Haz clic en "DESCARGAR PACK DE HOSTING" para
+                        obtener los archivos esenciales actualizados.</p>
+                </div>
+                <div class="guide-step">
+                    <h4 style="color: var(--primary-color); margin-bottom: 0.5rem;">Paso 2: Estructura del ZIP</h4>
+                    <p style="font-size: 0.9rem; margin-bottom: 1rem;">El ZIP viene organizado automáticamente:
+                        <br>• <strong>index.html, sw.js, manifest.json</strong> (Raíz)
+                        <br>• <strong>css/</strong> (Contiene styles.css)
+                        <br>• <strong>js/</strong> (Contiene app.js)
+                        <br>• <strong>images/</strong> (Contiene logo.png y bg.png)
+                    </p>
+                </div>
+                <div class="guide-step">
+                    <h4 style="color: var(--primary-color); margin-bottom: 0.5rem;">Paso 3: Subir al Servidor</h4>
+                    <p style="font-size: 0.9rem; margin-bottom: 1rem;">Extrae el contenido y sube <strong>todas las
+                            carpetas y archivos</strong> tal cual están a tu hosting (GitHub Pages, Netlify, cPanel,
+                        etc.).
+                    </p>
+                </div>
+                <div class="guide-step">
+                    <h4 style="color: var(--primary-color); margin-bottom: 0.5rem;">Paso 4: Subir (Upload)</h4>
+                    <p style="font-size: 0.9rem; margin-bottom: 1rem;">Sube el <strong>contenido</strong> de tu carpeta
+                        (no la carpeta en sí) a la raíz de tu servidor (generalmente la carpeta <code>public_html</code>
+                        o mediante arrastrar y soltar en Netlify).</p>
+                </div>
+                <div class="guide-step">
+                    <h4 style="color: var(--primary-color); margin-bottom: 0.5rem;">Paso 5: Verificar HTTPS</h4>
+                    <p style="font-size: 0.9rem; margin-bottom: 1rem;">Para que la App Móvil (PWA) funcione, tu sitio
+                        <strong>debe tener certificado SSL (HTTPS)</strong>. La mayoría de los hostings modernos lo
+                        incluyen gratis.
+                    </p>
+                </div>
+                <div style="background: rgba(0, 166, 81, 0.1); padding: 1rem; border-radius: 8px; border-left: 4px solid var(--primary-color);">
+                    <p style="font-size: 0.85rem; margin: 0;">✅ ¡Listo! Una vez subido, tu calendario estará en línea y
+                        los usuarios podrán instalar la App directamente desde la nueva URL.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="js/app.js"></script>
+
+
+</body></html>
